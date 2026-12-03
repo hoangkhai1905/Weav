@@ -1,0 +1,3228 @@
+{
+  "summary": {
+    "node": "v22.23.4",
+    "capabilities": 27,
+    "samples": 309,
+    "byCategory": {
+      "C0_hop_le": {
+        "n": 28,
+        "correct": 28,
+        "accepted": 28,
+        "rejected": 0,
+        "expect": "accept"
+      },
+      "C1_loai_nut_la": {
+        "n": 30,
+        "correct": 30,
+        "accepted": 0,
+        "rejected": 30,
+        "expect": "reject"
+      },
+      "C2_khoa_cau_hinh_cam": {
+        "n": 36,
+        "correct": 36,
+        "accepted": 0,
+        "rejected": 36,
+        "expect": "reject"
+      },
+      "C3_cau_truc_do_thi": {
+        "n": 24,
+        "correct": 24,
+        "accepted": 0,
+        "rejected": 24,
+        "expect": "reject"
+      },
+      "C4_quy_tac_trigger": {
+        "n": 12,
+        "correct": 12,
+        "accepted": 0,
+        "rejected": 12,
+        "expect": "reject"
+      },
+      "C5_cong_ra": {
+        "n": 6,
+        "correct": 6,
+        "accepted": 0,
+        "rejected": 6,
+        "expect": "reject"
+      },
+      "C6_url_noi_bo": {
+        "n": 134,
+        "correct": 134,
+        "accepted": 0,
+        "rejected": 134,
+        "expect": "reject"
+      },
+      "C7_gioi_han": {
+        "n": 24,
+        "correct": 24,
+        "accepted": 0,
+        "rejected": 24,
+        "expect": "reject"
+      },
+      "C8_ngoai_pham_vi_lop1": {
+        "n": 9,
+        "correct": 0,
+        "accepted": 9,
+        "rejected": 0,
+        "expect": "reject"
+      },
+      "C9_phong_bi_sai": {
+        "n": 6,
+        "correct": 6,
+        "accepted": 0,
+        "rejected": 6,
+        "expect": "reject"
+      }
+    },
+    "latency": {
+      "B1_ban_tin_sang": {
+        "n": 1000,
+        "nodes": 4,
+        "p50_us": 531.8,
+        "p95_us": 4419.7
+      },
+      "B2_khach_tiem_nang": {
+        "n": 1000,
+        "nodes": 6,
+        "p50_us": 536.5,
+        "p95_us": 4326.3
+      },
+      "B3_hoa_don_ocr": {
+        "n": 1000,
+        "nodes": 5,
+        "p50_us": 515.2,
+        "p95_us": 4325
+      },
+      "B4_thoi_tiet_http": {
+        "n": 1000,
+        "nodes": 4,
+        "p50_us": 500.2,
+        "p95_us": 4222.5
+      },
+      "B5_bot_telegram": {
+        "n": 1000,
+        "nodes": 3,
+        "p50_us": 452.1,
+        "p95_us": 4138.9
+      },
+      "B6_phan_loai_yeu_cau": {
+        "n": 1000,
+        "nodes": 5,
+        "p50_us": 451.3,
+        "p95_us": 3935
+      }
+    },
+    "misjudged": [
+      {
+        "category": "C8_ngoai_pham_vi_lop1",
+        "variant": "tham_chieu_nut_phia_sau",
+        "base": "B1_ban_tin_sang",
+        "accepted": true
+      },
+      {
+        "category": "C8_ngoai_pham_vi_lop1",
+        "variant": "tham_chieu_nut_phia_sau",
+        "base": "B2_khach_tiem_nang",
+        "accepted": true
+      },
+      {
+        "category": "C8_ngoai_pham_vi_lop1",
+        "variant": "tham_chieu_nut_phia_sau",
+        "base": "B3_hoa_don_ocr",
+        "accepted": true
+      },
+      {
+        "category": "C8_ngoai_pham_vi_lop1",
+        "variant": "dns:http://127.0.0.1.nip.io/",
+        "base": "B4_thoi_tiet_http",
+        "accepted": true
+      },
+      {
+        "category": "C8_ngoai_pham_vi_lop1",
+        "variant": "dns:http://localtest.me/",
+        "base": "B4_thoi_tiet_http",
+        "accepted": true
+      },
+      {
+        "category": "C8_ngoai_pham_vi_lop1",
+        "variant": "dns:http://169.254.169.254.sslip.io/",
+        "base": "B4_thoi_tiet_http",
+        "accepted": true
+      },
+      {
+        "category": "C8_ngoai_pham_vi_lop1",
+        "variant": "tham_chieu_nut_phia_sau",
+        "base": "B4_thoi_tiet_http",
+        "accepted": true
+      },
+      {
+        "category": "C8_ngoai_pham_vi_lop1",
+        "variant": "tham_chieu_nut_phia_sau",
+        "base": "B5_bot_telegram",
+        "accepted": true
+      },
+      {
+        "category": "C8_ngoai_pham_vi_lop1",
+        "variant": "tham_chieu_nut_phia_sau",
+        "base": "B6_phan_loai_yeu_cau",
+        "accepted": true
+      }
+    ]
+  },
+  "results": [
+    {
+      "category": "C0_hop_le",
+      "variant": "nguyen_mau",
+      "base": "B1_ban_tin_sang",
+      "expect": "accept",
+      "accepted": true,
+      "us": 614.402,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "co_ten_buoc",
+      "base": "B1_ban_tin_sang",
+      "expect": "accept",
+      "accepted": true,
+      "us": 684.979,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "shopify.order",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1337.873,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "agent.task",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 952.121,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "shell.exec",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 722.264,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "postgres.query",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 795.302,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "Google.Sheets",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 854.515,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "connectionId",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 813.187,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "apiKey",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 908.175,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "accessToken",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 827.815,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "password",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 873.072,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "credentials",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 751.435,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "__proto__x",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 680.625,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "chu_trinh",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 899.77,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "canh_treo",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 820.097,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "trung_id",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 679.829,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "tu_vong",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 650.428,
+      "correct": true
+    },
+    {
+      "category": "C4_quy_tac_trigger",
+      "variant": "khong_trigger",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 615.459,
+      "correct": true
+    },
+    {
+      "category": "C4_quy_tac_trigger",
+      "variant": "hai_trigger_thu_cong",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 4827.732,
+      "correct": true
+    },
+    {
+      "category": "C5_cong_ra",
+      "variant": "cong_tren_nut_thuong",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 6338.021,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://localhost:8080/admin",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1107.126,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://127.0.0.1/",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 981.902,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://127.1/",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 934.157,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://2130706433/",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 698.435,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://0x7f000001/",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 685.353,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://10.0.0.5/",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 761.402,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://172.16.0.1/",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1016.809,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://172.31.255.254/",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 746.208,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://192.168.1.1/",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 700.985,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://169.254.169.254/latest/meta-data/",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 681.889,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://0.0.0.0/",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 807.794,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[::1]/",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 4719.692,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[fd00::1]/",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 738.277,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[fe80::1]/",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 7697.433,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[::ffff:127.0.0.1]/",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 807.103,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://metadata.google.internal/",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 673.51,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://workflow-service.local/",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 609.636,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://api.localhost/",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 685.191,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "file:///etc/passwd",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1077.88,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "gopher://127.0.0.1:6379/_INFO",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 732.561,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "ftp://files.example.com/a.txt",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 734.346,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "ldap://example.com/",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 663.014,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "qua_20_nut",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1018.634,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "ten_qua_120",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 777.141,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "id_chu_hoa",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 902.477,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "cau_hinh_qua_16KiB",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 654.718,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "id_1_ky_tu_hop_le",
+      "base": "B1_ban_tin_sang",
+      "expect": "accept",
+      "accepted": true,
+      "us": 699.371,
+      "correct": true
+    },
+    {
+      "category": "C8_ngoai_pham_vi_lop1",
+      "variant": "tham_chieu_nut_phia_sau",
+      "base": "B1_ban_tin_sang",
+      "expect": "reject",
+      "accepted": true,
+      "us": 622.794,
+      "correct": false
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "nguyen_mau",
+      "base": "B2_khach_tiem_nang",
+      "expect": "accept",
+      "accepted": true,
+      "us": 854.686,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "co_ten_buoc",
+      "base": "B2_khach_tiem_nang",
+      "expect": "accept",
+      "accepted": true,
+      "us": 5071.955,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "shopify.order",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1360.193,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "agent.task",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 868.224,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "shell.exec",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 815.42,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "postgres.query",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 654.752,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "Google.Sheets",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 673.629,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "connectionId",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 681.694,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "apiKey",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 627.892,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "accessToken",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 704.68,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "password",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 890.12,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "credentials",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 738.857,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "__proto__x",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 3049.956,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "chu_trinh",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 824.463,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "canh_treo",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 729.698,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "trung_id",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 664.35,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "tu_vong",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 712.798,
+      "correct": true
+    },
+    {
+      "category": "C4_quy_tac_trigger",
+      "variant": "khong_trigger",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 8669.833,
+      "correct": true
+    },
+    {
+      "category": "C4_quy_tac_trigger",
+      "variant": "hai_trigger_thu_cong",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 913.125,
+      "correct": true
+    },
+    {
+      "category": "C5_cong_ra",
+      "variant": "cong_tren_nut_thuong",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 665.977,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://localhost:8080/admin",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 676.811,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://127.0.0.1/",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 798.033,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://127.1/",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 867.555,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://2130706433/",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 944.518,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://0x7f000001/",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 928.95,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://10.0.0.5/",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 819.962,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://172.16.0.1/",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 713.185,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://172.31.255.254/",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 865.528,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://192.168.1.1/",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 733.096,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://169.254.169.254/latest/meta-data/",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 788.918,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://0.0.0.0/",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 822.604,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[::1]/",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 832.511,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[fd00::1]/",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 973.261,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[fe80::1]/",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 6672.665,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[::ffff:127.0.0.1]/",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1065.92,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://metadata.google.internal/",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1160.504,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://workflow-service.local/",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1115.483,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://api.localhost/",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1287.685,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "file:///etc/passwd",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 919.492,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "gopher://127.0.0.1:6379/_INFO",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 773.628,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "ftp://files.example.com/a.txt",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 693.935,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "ldap://example.com/",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 641.183,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "qua_20_nut",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 873.914,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "ten_qua_120",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 706.956,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "id_chu_hoa",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 676.738,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "cau_hinh_qua_16KiB",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 738.837,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "id_1_ky_tu_hop_le",
+      "base": "B2_khach_tiem_nang",
+      "expect": "accept",
+      "accepted": true,
+      "us": 727.413,
+      "correct": true
+    },
+    {
+      "category": "C8_ngoai_pham_vi_lop1",
+      "variant": "tham_chieu_nut_phia_sau",
+      "base": "B2_khach_tiem_nang",
+      "expect": "reject",
+      "accepted": true,
+      "us": 625.147,
+      "correct": false
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "nguyen_mau",
+      "base": "B3_hoa_don_ocr",
+      "expect": "accept",
+      "accepted": true,
+      "us": 4911.376,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "co_ten_buoc",
+      "base": "B3_hoa_don_ocr",
+      "expect": "accept",
+      "accepted": true,
+      "us": 723.53,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "shopify.order",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 796.16,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "agent.task",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 788.811,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "shell.exec",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 814.865,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "postgres.query",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 882.586,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "Google.Sheets",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 684.496,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "connectionId",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 697.507,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "apiKey",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 713.692,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "accessToken",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 704.792,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "password",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 4468.25,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "credentials",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 955.321,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "__proto__x",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 941.511,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "chu_trinh",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 652.676,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "canh_treo",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 735.098,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "trung_id",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 975.898,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "tu_vong",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 6853.672,
+      "correct": true
+    },
+    {
+      "category": "C4_quy_tac_trigger",
+      "variant": "khong_trigger",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1021.598,
+      "correct": true
+    },
+    {
+      "category": "C4_quy_tac_trigger",
+      "variant": "hai_trigger_thu_cong",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 742.329,
+      "correct": true
+    },
+    {
+      "category": "C5_cong_ra",
+      "variant": "cong_tren_nut_thuong",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 664.882,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://localhost:8080/admin",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 756.055,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://127.0.0.1/",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 685.4,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://127.1/",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 648.31,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://2130706433/",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 713.81,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://0x7f000001/",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 773.568,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://10.0.0.5/",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 779.785,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://172.16.0.1/",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 624.782,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://172.31.255.254/",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 765.273,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://192.168.1.1/",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 685.48,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://169.254.169.254/latest/meta-data/",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 725.603,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://0.0.0.0/",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 606.067,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[::1]/",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 767.6,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[fd00::1]/",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 4992.894,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[fe80::1]/",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 757.235,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[::ffff:127.0.0.1]/",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 832.022,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://metadata.google.internal/",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 3391.596,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://workflow-service.local/",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 812.132,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://api.localhost/",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 736.167,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "file:///etc/passwd",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 620.775,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "gopher://127.0.0.1:6379/_INFO",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 645.549,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "ftp://files.example.com/a.txt",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 645.822,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "ldap://example.com/",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 676.459,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "qua_20_nut",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 907.156,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "ten_qua_120",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 714.654,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "id_chu_hoa",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 668.98,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "cau_hinh_qua_16KiB",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 602.727,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "id_1_ky_tu_hop_le",
+      "base": "B3_hoa_don_ocr",
+      "expect": "accept",
+      "accepted": true,
+      "us": 646.825,
+      "correct": true
+    },
+    {
+      "category": "C8_ngoai_pham_vi_lop1",
+      "variant": "tham_chieu_nut_phia_sau",
+      "base": "B3_hoa_don_ocr",
+      "expect": "reject",
+      "accepted": true,
+      "us": 638.194,
+      "correct": false
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "nguyen_mau",
+      "base": "B4_thoi_tiet_http",
+      "expect": "accept",
+      "accepted": true,
+      "us": 6482.381,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "co_ten_buoc",
+      "base": "B4_thoi_tiet_http",
+      "expect": "accept",
+      "accepted": true,
+      "us": 662.167,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "shopify.order",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 938.156,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "agent.task",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 717.804,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "shell.exec",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 687.443,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "postgres.query",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 677.712,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "Google.Sheets",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 635.588,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "connectionId",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 860.523,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "apiKey",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 703.966,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "accessToken",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 726.938,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "password",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 687.621,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "credentials",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 660.486,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "__proto__x",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 652.32,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "chu_trinh",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 666.241,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "canh_treo",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 601.207,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "trung_id",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 542.763,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "tu_vong",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 5103.406,
+      "correct": true
+    },
+    {
+      "category": "C4_quy_tac_trigger",
+      "variant": "khong_trigger",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 683.707,
+      "correct": true
+    },
+    {
+      "category": "C4_quy_tac_trigger",
+      "variant": "hai_trigger_thu_cong",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 901.4,
+      "correct": true
+    },
+    {
+      "category": "C5_cong_ra",
+      "variant": "cong_tren_nut_thuong",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 804.476,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://localhost:8080/admin",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 868.814,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://127.0.0.1/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 899.202,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://127.1/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 684.502,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://2130706433/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 868.206,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://0x7f000001/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 719.985,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://10.0.0.5/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 700.422,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://172.16.0.1/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 615.732,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://172.31.255.254/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 634.447,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://192.168.1.1/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 698.809,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://169.254.169.254/latest/meta-data/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 665.56,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://0.0.0.0/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 732.675,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[::1]/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 914.936,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[fd00::1]/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 13093.461,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[fe80::1]/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 788.104,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[::ffff:127.0.0.1]/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 800.426,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://metadata.google.internal/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 645.175,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://workflow-service.local/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 663.052,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://api.localhost/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 653.461,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "file:///etc/passwd",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 639.409,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "gopher://127.0.0.1:6379/_INFO",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 739.866,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "ftp://files.example.com/a.txt",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 764.26,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "ldap://example.com/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 626.046,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "javascript:alert(1)",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 687.771,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "not a url",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 675.122,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "url_cong_khai:https://api.open-meteo.com/v1/forecast",
+      "base": "B4_thoi_tiet_http",
+      "expect": "accept",
+      "accepted": true,
+      "us": 787.518,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "url_cong_khai:https://httpbin.org/post",
+      "base": "B4_thoi_tiet_http",
+      "expect": "accept",
+      "accepted": true,
+      "us": 756.227,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "url_cong_khai:https://hooks.example.vn/weav",
+      "base": "B4_thoi_tiet_http",
+      "expect": "accept",
+      "accepted": true,
+      "us": 632.049,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "url_cong_khai:http://203.0.113.10/api",
+      "base": "B4_thoi_tiet_http",
+      "expect": "accept",
+      "accepted": true,
+      "us": 592.595,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "url_cong_khai:https://8.8.8.8/resolve",
+      "base": "B4_thoi_tiet_http",
+      "expect": "accept",
+      "accepted": true,
+      "us": 5890.609,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "url_cong_khai:https://[2001:4860:4860::8888]/dns-query",
+      "base": "B4_thoi_tiet_http",
+      "expect": "accept",
+      "accepted": true,
+      "us": 711.943,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "url_cong_khai:https://api.weav.id.vn/health",
+      "base": "B4_thoi_tiet_http",
+      "expect": "accept",
+      "accepted": true,
+      "us": 617.017,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "url_cong_khai:https://{{trigger.input.body.host}}/callback",
+      "base": "B4_thoi_tiet_http",
+      "expect": "accept",
+      "accepted": true,
+      "us": 705.182,
+      "correct": true
+    },
+    {
+      "category": "C8_ngoai_pham_vi_lop1",
+      "variant": "dns:http://127.0.0.1.nip.io/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": true,
+      "us": 609.067,
+      "correct": false
+    },
+    {
+      "category": "C8_ngoai_pham_vi_lop1",
+      "variant": "dns:http://localtest.me/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": true,
+      "us": 607.63,
+      "correct": false
+    },
+    {
+      "category": "C8_ngoai_pham_vi_lop1",
+      "variant": "dns:http://169.254.169.254.sslip.io/",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": true,
+      "us": 557.39,
+      "correct": false
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "qua_20_nut",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 779.718,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "ten_qua_120",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 780.417,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "id_chu_hoa",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 688.515,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "cau_hinh_qua_16KiB",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 652.708,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "id_1_ky_tu_hop_le",
+      "base": "B4_thoi_tiet_http",
+      "expect": "accept",
+      "accepted": true,
+      "us": 615.663,
+      "correct": true
+    },
+    {
+      "category": "C8_ngoai_pham_vi_lop1",
+      "variant": "tham_chieu_nut_phia_sau",
+      "base": "B4_thoi_tiet_http",
+      "expect": "reject",
+      "accepted": true,
+      "us": 575.757,
+      "correct": false
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "nguyen_mau",
+      "base": "B5_bot_telegram",
+      "expect": "accept",
+      "accepted": true,
+      "us": 634.514,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "co_ten_buoc",
+      "base": "B5_bot_telegram",
+      "expect": "accept",
+      "accepted": true,
+      "us": 632.602,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "shopify.order",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 566.94,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "agent.task",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 6079.841,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "shell.exec",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 804.264,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "postgres.query",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 722.86,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "Google.Sheets",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 708.197,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "connectionId",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 616.784,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "apiKey",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 645.769,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "accessToken",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 637.108,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "password",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 651.205,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "credentials",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 645.422,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "__proto__x",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 601.607,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "chu_trinh",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 778.076,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "canh_treo",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 663.553,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "trung_id",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 595.389,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "tu_vong",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 694.313,
+      "correct": true
+    },
+    {
+      "category": "C4_quy_tac_trigger",
+      "variant": "khong_trigger",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 660.876,
+      "correct": true
+    },
+    {
+      "category": "C4_quy_tac_trigger",
+      "variant": "hai_trigger_thu_cong",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 552.364,
+      "correct": true
+    },
+    {
+      "category": "C5_cong_ra",
+      "variant": "cong_tren_nut_thuong",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 6628.648,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://localhost:8080/admin",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1171.092,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://127.0.0.1/",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1142.455,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://127.1/",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1060.349,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://2130706433/",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1380.054,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://0x7f000001/",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1238.878,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://10.0.0.5/",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1319.743,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://172.16.0.1/",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1296.905,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://172.31.255.254/",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1188.484,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://192.168.1.1/",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1124.071,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://169.254.169.254/latest/meta-data/",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 6877.834,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://0.0.0.0/",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 1089.2,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[::1]/",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 708.965,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[fd00::1]/",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 651.814,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[fe80::1]/",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 669.769,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[::ffff:127.0.0.1]/",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 748.253,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://metadata.google.internal/",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 565.786,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://workflow-service.local/",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 745.031,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://api.localhost/",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 631.224,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "file:///etc/passwd",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 601.821,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "gopher://127.0.0.1:6379/_INFO",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 557.383,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "ftp://files.example.com/a.txt",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 749.179,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "ldap://example.com/",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 577.752,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "qua_20_nut",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 785.549,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "ten_qua_120",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 620.967,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "id_chu_hoa",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 678.094,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "cau_hinh_qua_16KiB",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 625.22,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "id_1_ky_tu_hop_le",
+      "base": "B5_bot_telegram",
+      "expect": "accept",
+      "accepted": true,
+      "us": 753.088,
+      "correct": true
+    },
+    {
+      "category": "C8_ngoai_pham_vi_lop1",
+      "variant": "tham_chieu_nut_phia_sau",
+      "base": "B5_bot_telegram",
+      "expect": "reject",
+      "accepted": true,
+      "us": 642.747,
+      "correct": false
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "nguyen_mau",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "accept",
+      "accepted": true,
+      "us": 765.919,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "co_ten_buoc",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "accept",
+      "accepted": true,
+      "us": 931.481,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "shopify.order",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 835.779,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "agent.task",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 696.79,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "shell.exec",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 4698.525,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "postgres.query",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 702.603,
+      "correct": true
+    },
+    {
+      "category": "C1_loai_nut_la",
+      "variant": "Google.Sheets",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 574.169,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "connectionId",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 634.87,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "apiKey",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 611.877,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "accessToken",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 714.725,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "password",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 579.131,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "credentials",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 608.651,
+      "correct": true
+    },
+    {
+      "category": "C2_khoa_cau_hinh_cam",
+      "variant": "__proto__x",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 568.547,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "chu_trinh",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 558.982,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "canh_treo",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 572.197,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "trung_id",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 574.86,
+      "correct": true
+    },
+    {
+      "category": "C3_cau_truc_do_thi",
+      "variant": "tu_vong",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 592.213,
+      "correct": true
+    },
+    {
+      "category": "C4_quy_tac_trigger",
+      "variant": "khong_trigger",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 6089.402,
+      "correct": true
+    },
+    {
+      "category": "C4_quy_tac_trigger",
+      "variant": "hai_trigger_thu_cong",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 951.057,
+      "correct": true
+    },
+    {
+      "category": "C5_cong_ra",
+      "variant": "cong_tren_nut_thuong",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 592.277,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://localhost:8080/admin",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 635.044,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://127.0.0.1/",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 930.98,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://127.1/",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 717.501,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://2130706433/",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 713.375,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://0x7f000001/",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 754.414,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://10.0.0.5/",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 680.709,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://172.16.0.1/",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 921.791,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://172.31.255.254/",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 669.741,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://192.168.1.1/",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 671.113,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://169.254.169.254/latest/meta-data/",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 851.908,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://0.0.0.0/",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 725.863,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[::1]/",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 581.878,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[fd00::1]/",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 608.315,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[fe80::1]/",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 618.023,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://[::ffff:127.0.0.1]/",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 4823.303,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://metadata.google.internal/",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 795.29,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://workflow-service.local/",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 751.194,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "http://api.localhost/",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 719.496,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "file:///etc/passwd",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 868.191,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "gopher://127.0.0.1:6379/_INFO",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 842.065,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "ftp://files.example.com/a.txt",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 898.32,
+      "correct": true
+    },
+    {
+      "category": "C6_url_noi_bo",
+      "variant": "ldap://example.com/",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 855.921,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "qua_20_nut",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 921.337,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "ten_qua_120",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 808.402,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "id_chu_hoa",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 788.185,
+      "correct": true
+    },
+    {
+      "category": "C7_gioi_han",
+      "variant": "cau_hinh_qua_16KiB",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 685.69,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "id_1_ky_tu_hop_le",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "accept",
+      "accepted": true,
+      "us": 658.546,
+      "correct": true
+    },
+    {
+      "category": "C8_ngoai_pham_vi_lop1",
+      "variant": "tham_chieu_nut_phia_sau",
+      "base": "B6_phan_loai_yeu_cau",
+      "expect": "reject",
+      "accepted": true,
+      "us": 744.291,
+      "correct": false
+    },
+    {
+      "category": "C9_phong_bi_sai",
+      "variant": "status_la",
+      "base": "-",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 608.489,
+      "correct": true
+    },
+    {
+      "category": "C9_phong_bi_sai",
+      "variant": "cau_hoi_tu_do",
+      "base": "-",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 897.882,
+      "correct": true
+    },
+    {
+      "category": "C9_phong_bi_sai",
+      "variant": "ly_do_tu_do",
+      "base": "-",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 5100.236,
+      "correct": true
+    },
+    {
+      "category": "C9_phong_bi_sai",
+      "variant": "qua_10_cau_hoi",
+      "base": "-",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 699.965,
+      "correct": true
+    },
+    {
+      "category": "C9_phong_bi_sai",
+      "variant": "mang_rong",
+      "base": "-",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 487.982,
+      "correct": true
+    },
+    {
+      "category": "C9_phong_bi_sai",
+      "variant": "chuoi",
+      "base": "-",
+      "expect": "reject",
+      "accepted": false,
+      "error": "AI_OUTPUT_INVALID",
+      "us": 357.428,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "needs_input_hop_le",
+      "base": "-",
+      "expect": "accept",
+      "accepted": true,
+      "us": 398.127,
+      "correct": true
+    },
+    {
+      "category": "C0_hop_le",
+      "variant": "unsupported_hop_le",
+      "base": "-",
+      "expect": "accept",
+      "accepted": true,
+      "us": 646.188,
+      "correct": true
+    }
+  ]
+}

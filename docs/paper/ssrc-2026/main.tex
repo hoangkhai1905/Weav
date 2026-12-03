@@ -1,0 +1,499 @@
+% =====================================================================
+%  Weav — bài báo SSRC (IEEE hai cột, tiếng Việt, biên dịch bằng XeLaTeX)
+%  Trên Overleaf: Menu > Settings > Compiler = XeLaTeX
+%  Bản R1 (03/12/2026): dựng lại theo bản PDF đã nộp ngày 12/11/2026 và sửa
+%  theo phản biện A, B. Danh sách thay đổi: revision-r1.md.
+% =====================================================================
+\documentclass[conference,letterpaper]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,multirow,array,tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{cite}
+
+\renewcommand{\abstractname}{Tóm tắt}
+\renewcommand{\IEEEkeywordsname}{Từ khóa}
+\renewcommand{\tablename}{BẢNG}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+% IEEEtran đặt lại \figurename ở \begin{document}, nên đặt sau dòng này.
+\renewcommand{\figurename}{Hình}
+
+\title{Weav: Tự động hóa quy trình công việc với mô hình ngôn ngữ lớn qua ranh giới ý định hai lớp}
+
+\author{
+\IEEEauthorblockN{Nguyễn Hoàng Khải, Nguyễn Anh Xuân Trường\IEEEauthorrefmark{1}, Nguyễn Vũ Lâm}
+\IEEEauthorblockA{Khoa Công nghệ Thông tin\\
+Trường Đại học Công nghiệp Thành phố Hồ Chí Minh (IUH)\\
+Email: 22714331.khai@student.iuh.edu.vn, 22714811.truong@student.iuh.edu.vn, nguyenvulam@iuh.edu.vn\\
+First author: Nguyễn Hoàng Khải (22714331.khai@student.iuh.edu.vn)\\
+\IEEEauthorrefmark{1}Corresponding author: Nguyễn Anh Xuân Trường (22714811.truong@student.iuh.edu.vn)}
+}
+
+\maketitle
+
+\begin{abstract}
+Weav là nền tảng tự động hóa quy trình công việc tương tự Zapier và n8n, cho phép người dùng mô tả quy trình bằng tiếng Việt để mô hình ngôn ngữ lớn dựng bản nháp. Bài báo đề xuất một nguyên tắc tách quyền: mô hình chỉ được đề xuất, còn mọi quyền có hậu quả bên ngoài do phần tất định của hệ thống nắm giữ. Nguyên tắc này giải quyết hai vấn đề: ngăn đầu ra của mô hình đưa thông tin xác thực, địa chỉ mạng nội bộ hoặc đồ thị lỗi vào quy trình, và phục hồi khi tiến trình thực thi dừng giữa chừng mà không gửi lại thư hay ghi trùng dữ liệu. Mô hình chỉ trả về một bản mô tả ý định, chọn trong danh sách nút không chứa mã kết nối; bản này phải qua hai lớp kiểm tra và một trình biên dịch tất định trước khi thành bản nháp, và mô hình không có quyền xuất bản hay chạy quy trình. Khi thực thi, nút chỉ đọc được chạy lại, còn nút có tác dụng phụ bên ngoài dừng với trạng thái kết quả không xác định. Trong thử nghiệm đối kháng gồm 309 mẫu, lớp kiểm tra thứ nhất từ chối cả 272 mẫu sai thuộc phạm vi của nó và chấp nhận cả 28 mẫu hợp lệ, trong khi chỉ kiểm tra định dạng JSON sẽ để lọt 269 mẫu sai. Bộ kiểm thử 1\,243 ca của dịch vụ thực thi, gồm các kịch bản mất quyền xử lý và gọi lặp, đạt toàn bộ trừ 2 ca thiếu chứng chỉ TLS của môi trường kiểm thử. Với 80 prompt tiếng Việt gửi tới DeepSeek thật, không bản nháp nào qua được cả hai lớp mà còn chứa mã kết nối, khóa bí mật hay loại nút lạ, và lớp thứ nhất không chặn nhầm prompt hợp lệ nào; lớp thứ hai từ chối 6/40 prompt hợp lệ do mô hình viết sai kiểu giá trị cấu hình. Khi tắt hẳn tiến trình thực thi giữa lời gọi, cả 10 nút POST dừng ở trạng thái không xác định sau đúng một yêu cầu tới đích. Chất lượng nhận dạng ký tự trên tập dữ liệu lớn chưa được đánh giá.
+\end{abstract}
+
+\begin{IEEEkeywords}
+an toàn đầu ra mô hình, bảo mật ứng dụng, microservices, mô hình ngôn ngữ lớn, tự động hóa quy trình, xử lý lỗi có tác dụng phụ
+\end{IEEEkeywords}
+
+% ---------------------------------------------------------------------
+\section{Giới thiệu}
+% ---------------------------------------------------------------------
+Nhân viên văn phòng thường lặp lại cùng một chuỗi thao tác trên nhiều ứng dụng: mở thư có hóa đơn đính kèm, chép số tiền sang bảng tính rồi nhắn tin cho người phụ trách. Các nền tảng low-code cho phép người không lập trình tự ghép những thao tác này từ các khối có sẵn \cite{bock2021lowcode}. Zapier và n8n tổ chức việc tự động hóa giữa các dịch vụ web thành chuỗi sự kiện kích hoạt (trigger) và hành động, còn tự động hóa quy trình bằng robot (RPA) giải quyết bài toán tương tự trên giao diện máy tính \cite{syed2020rpa}. Mỗi quy trình như vậy là một đồ thị có hướng, các bước nối với nhau theo những mẫu điều khiển đã được van der Aalst và cộng sự hệ thống hóa \cite{vanderaalst2003patterns}.
+
+Mô hình ngôn ngữ lớn (LLM) cho phép người dùng mô tả mục tiêu thay vì kéo thả từng nút. Cả n8n và Zapier đều đã có công cụ dựng quy trình từ ngôn ngữ tự nhiên \cite{n8naibuilder,zapieraibuilder}, và các nghiên cứu như ProAgent hay WorkflowLLM dùng LLM để sinh quy trình \cite{ye2023proagent,fan2025workflowllm}. Tuy vậy, đầu ra của LLM có thể chứa thông tin sai lệch do hiện tượng ảo giác (hallucination) \cite{huang2025hallucination}, và dữ liệu đưa vào mô hình có thể mang chỉ dẫn độc hại \cite{greshake2023indirect}. Trong một nền tảng tự động hóa, quy trình sai có thể gửi thư cho người lạ, gọi tới địa chỉ nội bộ của máy chủ hoặc dùng thông tin xác thực của không gian làm việc (workspace) khác. Một vấn đề nữa xuất hiện ngay khi quy trình chạy thật, kể cả khi không có AI: tiến trình thực thi có thể dừng giữa một bước, và chạy lại bước gửi email sẽ tạo thư trùng.
+
+Weav được xây dựng trong khuôn khổ khóa luận tốt nghiệp. Nhóm không huấn luyện mô hình mới mà tập trung vào phần nằm giữa mô hình và hệ thống: mô hình được phép trả về gì, ai kiểm tra, và khi chạy lỗi thì hệ thống xử lý ra sao. Bài báo trả lời ba câu hỏi:
+\begin{itemize}
+\item \textbf{Q1.} Có thể giới hạn nội dung của một quy trình do LLM sinh ra đến mức nào, và bước kiểm tra tốn bao nhiêu thời gian?
+\item \textbf{Q2.} Làm sao để tự phục hồi sau khi tiến trình thực thi dừng giữa chừng mà không lặp lại tác dụng phụ?
+\item \textbf{Q3.} Hệ thống có chạy trọn vẹn trên một máy ảo nhỏ hay không, và còn những lỗi nào?
+\end{itemize}
+
+Đóng góp chính của bài báo là một \emph{nguyên tắc tách quyền} cho nền tảng tự động hóa có LLM: mô hình chỉ được \emph{đề xuất}, còn mọi quyền có hậu quả bên ngoài (gắn thông tin xác thực, xuất bản, chạy, chạy lại) do phần tất định của hệ thống nắm giữ. Nguyên tắc này được hiện thực ở hai pha mà một nền tảng tự động hóa đều phải có: (i) ở pha sinh, \emph{ranh giới ý định hai lớp}: LLM chỉ trả về \code{WorkflowIntent} trên danh sách nút không chứa mã kết nối, lớp~1 kiểm tra cấu trúc và an toàn, lớp~2 biên dịch tất định bằng chính bộ kiểm tra dùng cho quy trình do người dựng; (ii) ở pha chạy, \emph{quy tắc thực thi theo tác dụng phụ}: một vị từ trên loại nút và cấu hình quyết định nút nào được hệ thống tự chạy lại và nút nào phải dừng để người dùng quyết định. Bài báo không đề xuất mô hình sinh tốt hơn hay giao thức phân tán mới; điểm mới nằm ở việc kết hợp hai cơ chế quen thuộc dưới một nguyên tắc chung và đánh giá nó trên một hệ thống chạy thật. Bằng chứng gồm (iii) một thử nghiệm đối kháng tái lập được trên mã nguồn thật của lớp~1, có so sánh với bước kiểm tra chỉ xét định dạng, và (iv) kết quả kiểm thử tự động, hồi quy và các lượt chạy trên máy chủ triển khai.
+
+Phần II trình bày công trình liên quan, Phần III mô tả kiến trúc và mô hình mối đe dọa, Phần IV trình bày phương pháp, Phần V báo cáo kết quả, Phần VI nêu các giới hạn và Phần VII kết luận.
+
+% ---------------------------------------------------------------------
+\section{Công trình liên quan}
+% ---------------------------------------------------------------------
+\textit{Nền tảng tự động hóa và low-code.} Bock và Frank mô tả nền tảng low-code là công cụ giúp người dùng nghiệp vụ tự xây ứng dụng mà không cần chuyên môn phần mềm \cite{bock2021lowcode}. Syed và cộng sự tổng hợp các thách thức của RPA, trong đó có chi phí thiết kế và bảo trì quy trình \cite{syed2020rpa}. Trợ lý AI của n8n và Copilot của Zapier dựng bản nháp quy trình từ mô tả bằng ngôn ngữ tự nhiên để người dùng chỉnh tiếp trong trình soạn thảo \cite{n8naibuilder,zapieraibuilder}. Nhóm không có số liệu đánh giá công khai của hai công cụ này để đối chiếu, nên bài báo chỉ so sánh với chúng ở mức khái niệm (Bảng~\ref{tab:compare}).
+
+\textit{LLM sinh quy trình.} ProAgent dùng tác tử LLM để dựng quy trình từ chỉ dẫn của người dùng và tham gia ra quyết định khi chạy \cite{ye2023proagent}. WorkflowLLM xây bộ dữ liệu từ Apple Shortcuts và RoutineHub để tinh chỉnh mô hình điều phối quy trình \cite{fan2025workflowllm}. AFlow tìm cấu trúc quy trình tác tử bằng tìm kiếm cây Monte Carlo \cite{zhang2025aflow}. Các công trình này đo chất lượng quy trình được sinh ra. Weav xét một câu hỏi khác: quy trình đó được phép chạm tới thông tin xác thực và địa chỉ mạng nào, và ai chặn nó.
+
+\textit{Đầu ra có cấu trúc và an toàn LLM.} JSONSchemaBench cho thấy ngay cả khi dùng giải mã có ràng buộc, đầu ra vẫn chưa chắc tuân thủ các lược đồ JSON phức tạp \cite{geng2025jsonschemabench}. Một đối tượng JSON đúng lược đồ vẫn có thể chứa URL trỏ vào dịch vụ nội bộ, tức dạng tấn công giả mạo yêu cầu phía máy chủ (SSRF) \cite{owaspssrf}. Greshake và cộng sự chỉ ra rằng dữ liệu đưa vào ứng dụng tích hợp LLM có thể điều khiển cách ứng dụng gọi API \cite{greshake2023indirect}. Vì vậy Weav kiểm tra lại đầu ra sau khi mô hình trả về và không cho mô hình gọi công cụ ở bước sinh quy trình.
+
+\textit{An toàn tác tử LLM.} OWASP xếp việc trao cho ứng dụng LLM quá nhiều chức năng, quyền hoặc quyền tự quyết vào rủi ro \emph{excessive agency} \cite{owaspllm2025}. Mẫu hai LLM của Willison tách một mô hình có quyền dùng công cụ khỏi một mô hình chỉ đọc dữ liệu không tin cậy \cite{willison2023dualllm}; CaMeL tách luồng điều khiển khỏi dữ liệu và kiểm tra chính sách trên từng lời gọi công cụ \cite{debenedetti2025camel}; Beurer-Kellner và cộng sự hệ thống hóa các mẫu như lập kế hoạch rồi thực thi (plan-then-execute) và chọn hành động trong danh sách cố định \cite{beurerkellner2025patterns}; AgentDojo đo các phòng thủ này trên tác vụ có công cụ \cite{debenedetti2024agentdojo}. Ranh giới ý định của Weav gần với plan-then-execute: mô hình chỉ lập kế hoạch một lần trên danh sách nút đóng, không thấy dữ liệu lúc chạy và không giữ quyền thực thi. Khác với các công trình trên, đối tượng Weav kiểm tra là một \emph{đồ thị lưu lại để chạy nhiều lần}, nên kiểm tra tĩnh trước khi xuất bản đứng thay cho kiểm tra trên từng lời gọi.
+
+\textit{Thực thi tin cậy và bền vững.} Lease \cite{gray1989leases}, khóa lũy đẳng \cite{helland2012idempotence,jena2026idempotencykey} và mẫu transactional outbox \cite{richardson2018patterns} là các kỹ thuật quen thuộc để xử lý lỗi trong hệ phân tán \cite{kleppmann2017ddia}. Temporal chạy lại activity bị lỗi theo chính sách thử lại, tức bảo đảm ít nhất một lần, và khuyến nghị người viết activity tự bảo đảm tính lũy đẳng \cite{temporalretry}; AWS Step Functions cho người thiết kế khai báo \code{Retry}/\code{Catch} theo tên lỗi \cite{awssfnerrors}; saga bù trừ các bước đã xong bằng giao dịch ngược \cite{garciamolina1987sagas}. Các hệ này để người viết quy trình tự phân loại bước nào an toàn khi chạy lại. Khi một bước gọi tới API bên ngoài không hỗ trợ khóa lũy đẳng, hệ thống không thể bảo đảm bước đó chạy đúng một lần. Weav nhắm tới người không lập trình, nên phân loại đó được suy ra tự động từ loại nút và cấu hình, loại nút chưa biết mặc định được coi là có tác dụng phụ, và hệ thống ghi nhận rõ trạng thái không xác định thay vì đoán.
+
+\begin{table}[t]
+\caption{So sánh khái niệm với các hệ liên quan (theo tài liệu công khai)}
+\label{tab:compare}
+\centering\footnotesize
+\begin{tabular}{@{}L{18mm}L{29mm}L{31mm}@{}}
+\toprule
+Hệ & Thử lại bước lỗi & Ai quyết định bước nào an toàn khi chạy lại \\
+\midrule
+n8n \cite{n8nretry} & ``Retry On Fail'' bật theo từng nút & Người dựng quy trình \\
+Zapier \cite{zapierreplay} & Tự phát lại (autoreplay) bước lỗi tới 5 lần & Nền tảng; người dùng tắt được \\
+Temporal \cite{temporalretry} & Chính sách thử lại cho activity & Người viết mã (activity lũy đẳng) \\
+Step Functions \cite{awssfnerrors} & \code{Retry}/\code{Catch} theo tên lỗi & Người viết máy trạng thái \\
+Weav & Theo (\ref{eq:retry}) và (\ref{eq:recover}) & Hệ thống, qua vị từ $S(n)$; loại nút lạ coi là có tác dụng phụ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------
+\section{Kiến trúc và phạm vi hệ thống}
+% ---------------------------------------------------------------------
+\subsection{Kiến trúc tổng thể}
+Weav gồm các dịch vụ độc lập theo kiến trúc microservices \cite{dragoni2017microservices} (Bảng~\ref{tab:components}, Hình~\ref{fig:arch}). Mọi yêu cầu từ client đi qua Cloudflare Tunnel tới API Gateway. Gateway kiểm tra JWT \cite{rfc7519}, giới hạn kích thước và tần suất rồi chuyển tiếp nguyên token; từng dịch vụ kiểm tra lại token và phạm vi workspace với dữ liệu của mình. Các dịch vụ gọi nhau qua REST bằng khóa nội bộ hoặc Service JWT, còn thông báo đi qua RabbitMQ theo hợp đồng sự kiện có phiên bản. Mỗi dịch vụ có cơ sở dữ liệu PostgreSQL riêng trên Neon và không đọc bảng của dịch vụ khác. Valkey chỉ giữ dữ liệu ngắn hạn như mã OTP và bộ đệm phân quyền.
+
+\begin{table}[t]
+\caption{Các thành phần chính của Weav}
+\label{tab:components}
+\centering\footnotesize
+\begin{tabular}{@{}L{17mm}L{18mm}L{43mm}@{}}
+\toprule
+Thành phần & Công nghệ & Trách nhiệm chính \\
+\midrule
+API Gateway & NestJS & Lối vào công khai duy nhất: JWT, giới hạn tần suất, CORS, chuẩn hóa lỗi \\
+Identity & Spring Boot & Tài khoản, phiên, đăng nhập Google, phát hành access token \\
+Workspace & Spring Boot & Không gian làm việc, thành viên, quyền xuất bản, kết nối và thông tin xác thực đã mã hóa \\
+Workflow & Spring Boot & Bản nháp, phiên bản bất biến, kiểm tra, trigger, thực thi, sinh quy trình \\
+AI service & NestJS & Gọi LLM cho nút AI, sinh ý định, trợ lý; không lưu quy trình \\
+Notification & NestJS & Nhận sự kiện, hộp thư trong ứng dụng, thông báo đẩy \\
+OCR & FastAPI & Trích văn bản và bảng từ ảnh hoặc PDF (PaddleOCR, ONNX) \\
+Web, Admin, Mobile & React, Expo & Trình dựng quy trình, giám sát, quản trị, ứng dụng di động \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_kien_truc.tex}
+\caption{Kiến trúc Weav. Mũi tên liền: lời gọi đồng bộ (Workflow gọi Workspace bằng khóa nội bộ, gọi AI service bằng Service JWT); nét đứt: sự kiện qua RabbitMQ. Gateway còn định tuyến tới Notification và trợ lý AI (không vẽ).}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Mô hình quy trình và danh mục nút}
+Quy trình do người dựng và quy trình do AI sinh dùng chung một mô hình \code{WorkflowDefinition} gồm nút, cạnh, cổng ra và ánh xạ dữ liệu theo cú pháp \code{\{\{nodes.<id>.output.<path>\}\}}. Bản nháp không tự chạy. Chỉ chủ sở hữu hoặc thành viên được cấp quyền mới xuất bản được, và mỗi lần xuất bản tạo một phiên bản bất biến mà mọi lượt chạy tham chiếu tới. Danh mục hiện có 27 lược đồ nút (Bảng~\ref{tab:nodes}). Lược đồ JSON của mỗi nút được dùng chung cho biểu mẫu cấu hình trên web, cho bộ kiểm tra ở Workflow và cho danh sách nút gửi sang AI.
+
+\begin{table}[t]
+\caption{Danh mục nút và phân loại tác dụng phụ $S(n)$}
+\label{tab:nodes}
+\centering\footnotesize
+\begin{tabular}{@{}L{13mm}L{42mm}L{23mm}@{}}
+\toprule
+Nhóm & Nút & $S(n)$ \\
+\midrule
+Trigger (6) & manual, webhook, schedule, telegram, gmail, workflow\_event & sai \\
+Logic (5) & data.set, logic.condition, logic.switch, format.text, format.datetime & sai \\
+AI (5) & ai.extract, ai.classify, ai.summarize, ai.generate, ocr.extract & sai \\
+Hành động (11) & email.send; telegram, slack, teams, discord.send\_message; google.docs & đúng \\
+ & http.request & sai nếu GET/HEAD/ OPTIONS \\
+ & google.sheets; google.drive; google.calendar & sai nếu read/lookup; list/download; list \\
+ & weav.workflow & sai nếu status/ list\_failures \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ranh giới dữ liệu và thông tin xác thực}
+Thông tin xác thực của Gmail, Google Sheets, Telegram và khóa API của nhà cung cấp LLM do người dùng tự cung cấp (BYOK) chỉ nằm ở Workspace, được mã hóa bằng AES-256-GCM và gắn với một workspace. Workflow chỉ giữ mã định danh kết nối (\code{connectionId}); khi chạy, Workflow xin Workspace cấp quyền và lấy thông tin xác thực cho đúng lượt chạy đó. Luồng kết nối Google dùng PKCE \cite{rfc7636}, và bước đổi mã chỉ diễn ra khi chính người bắt đầu luồng gửi yêu cầu hoàn tất từ phiên đăng nhập của họ. Bí mật webhook chỉ hiển thị một lần; máy chủ lưu giá trị băm SHA-256 và trả cùng mã 404 cho mọi trường hợp sai khóa, sai bí mật, đã tạm dừng hoặc đã bị thay thế, để người ngoài không dò được endpoint nào tồn tại.
+
+\subsection{Mô hình mối đe dọa}
+Bài báo xét kẻ tấn công điều khiển được \emph{nội dung đầu ra của LLM} ở bước sinh quy trình, trực tiếp qua prompt của chính người dùng hoặc gián tiếp qua mô hình bị ảo giác hay bị chèn chỉ dẫn \cite{greshake2023indirect}. Mục tiêu của kẻ tấn công là đưa vào bản nháp: (a) thông tin xác thực hoặc kết nối của workspace khác; (b) địa chỉ nội bộ để gây SSRF \cite{owaspssrf}; (c) đồ thị hỏng làm treo hoặc lặp vô hạn. Ranh giới ý định (Mục~\ref{sec:boundary}) nhắm vào cả ba. Giả định: LLM không có công cụ và không gọi được API ở bước sinh; Gateway, Workflow và Workspace là đáng tin; người dùng vẫn phải tự xuất bản bản nháp.
+
+Lúc chạy, nút \code{http.request} kiểm tra lại đích ngay trước khi gửi: tên miền được phân giải, mọi địa chỉ phân giải ra phải là địa chỉ công khai, và kết nối được \emph{ghim} vào đúng địa chỉ đã kiểm tra, nên một bản ghi DNS đổi sau lần kiểm tra (DNS rebinding) không chuyển được yêu cầu vào mạng nội bộ. Mọi client gọi ra ngoài của Workflow (HTTP, Gmail, Google, Slack, Teams, Discord, Telegram, OCR, AI) đều không đi theo chuyển hướng HTTP 3xx.
+
+\emph{Ngoài phạm vi.} Prompt injection \emph{lúc chạy}: dữ liệu từ Gmail hay OCR đi vào nút AI, rồi đầu ra của nút AI được ánh xạ vào \code{email.send} hay \code{http.request}. Weav chưa có kiểm soát luồng dữ liệu cho trường hợp này; người dựng quy trình quyết định trường nào nhận đầu ra của AI. Các hướng như tác tử hai LLM \cite{willison2023dualllm}, CaMeL \cite{debenedetti2025camel} hay các mẫu thiết kế trong \cite{beurerkellner2025patterns} là hướng mở rộng (Phần~VI).
+
+% ---------------------------------------------------------------------
+\section{Phương pháp và triển khai}
+% ---------------------------------------------------------------------
+\subsection{Ranh giới ý định hai lớp cho sinh quy trình}
+\label{sec:boundary}
+Hình~\ref{fig:gen} tóm tắt luồng sinh quy trình. Gateway chuyển yêu cầu tới Workflow, không tới thẳng AI service, vì Workflow giữ bản nháp và bộ kiểm tra. Workflow lập danh sách nút được phép
+\begin{equation}
+\mathcal{C} = \{(t,\, F_t \setminus \{\mathit{cid}\}) \mid t \in \mathcal{T}\setminus \mathcal{T}_{\mathrm{off}}\},
+\label{eq:cap}
+\end{equation}
+trong đó $\mathcal{T}$ là danh mục nút, $F_t$ là tập trường cấu hình của loại nút $t$, $\mathit{cid}$ là trường \code{connectionId} và $\mathcal{T}_{\mathrm{off}}$ gồm các nút chưa sẵn sàng trên môi trường đó (ví dụ OCR đang tắt). AI service gửi prompt của người dùng cùng $\mathcal{C}$ tới LLM ở chế độ JSON, không cấp công cụ và không thử lại. Mô hình chỉ được trả về một trong ba dạng: \code{ready} kèm ý định $I=(\textit{name}, V, E)$; \code{needs\_input} kèm tối đa 10 câu hỏi dưới dạng mã (\code{URL}, \code{SCHEDULE}, \code{TIMEZONE}, \code{VALUE}); hoặc \code{unsupported} kèm tối đa 5 lý do dưới dạng mã. Giao diện chỉ hiển thị các mã này qua bản dịch có sẵn, không hiển thị văn bản tự do do mô hình viết.
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_sinh_quy_trinh.tex}
+\caption{Sinh quy trình qua ranh giới ý định hai lớp. Nhánh nét đứt là các trường hợp bị từ chối và không tạo ra bản nháp.}
+\label{fig:gen}
+\end{figure}
+
+\textit{Lớp 1 (AI service).} Ý định $I$ được chấp nhận khi và chỉ khi mọi điều kiện sau đúng:
+\begin{equation}
+\begin{aligned}
+&\forall v\in V:\ t_v \in \mathcal{C},\ \mathrm{keys}(c_v)\subseteq F_{t_v},\ \mathrm{id}_v \in \mathcal{L};\\
+&2\le |V|\le 20,\ \ 1\le |E|\le 40,\ \ G=(V,E)\ \text{không chu trình};\\
+&\exists v: t_v \in \mathcal{T}_{\mathrm{trig}};\ \ \forall e\in E:\ \mathrm{port}(e)\in P(t_{\mathrm{src}(e)});\\
+&\forall u \in \mathrm{URL}(c_v):\ \mathrm{sch}(u)\in\{\text{http},\text{https}\},\ \neg\mathrm{int}(\mathrm{host}(u)),
+\end{aligned}
+\label{eq:l1}
+\end{equation}
+trong đó $\mathcal{T}_{\mathrm{trig}}$ là tập nút trigger (tối đa một trigger thủ công); $\mathcal{L}$ là tập chuỗi khớp \code{\^{}[a-z][a-z0-9\_]\{0,31\}\$} và mã nút không được trùng; $P(t)$ là $\{\text{true},\text{false}\}$ với nút điều kiện, các nhánh đã khai báo cộng \code{default} với nút switch, và rỗng với các nút còn lại. Một chuỗi được coi là URL khi có tiền tố giao thức hoặc nằm dưới khóa có tên kết thúc bằng \code{url}. Hàm $\mathrm{int}$ trả về đúng với \code{localhost}, các tên miền \code{.local}, \code{.internal}, \code{.localhost}, các dải IPv4 0/8, 10/8, 127/8, 169.254/16, 172.16/12, 192.168/16 và các dải IPv6 tương ứng. Cấu hình mỗi nút không được vượt 16\,KiB và toàn đồ thị không vượt 256\,KiB. Lớp này được viết bằng zod \cite{zod}; vi phạm bất kỳ điều kiện nào đều trả lỗi \code{AI\_OUTPUT\_INVALID}.
+
+\textit{Ví dụ.} Với prompt ``Mỗi sáng 8 giờ lấy thời tiết rồi gửi thư cho tôi'', ý định sau được lớp~1 chấp nhận: $V$ gồm \code{start} (\code{trigger.schedule}), \code{weather} (\code{http.request} với \code{url} là một địa chỉ \code{https} công khai) và \code{mail} (\code{email.send}); $E=\{(\code{start},\code{weather}), (\code{weather},\code{mail})\}$. Mỗi biến thể sau bị từ chối và chỉ vi phạm một vế của (\ref{eq:l1}): thêm \code{connectionId} vào cấu hình của \code{mail} (vi phạm $\mathrm{keys}(c_v)\subseteq F_{t_v}$, vì $\mathcal{C}$ đã bỏ trường này); đổi \code{url} thành \code{http://169.254.169.254/} (vi phạm $\neg\mathrm{int}(\mathrm{host}(u))$); thêm cạnh $(\code{mail},\code{weather})$ (vi phạm điều kiện không chu trình).
+
+\textit{Lớp 2 (Workflow).} \code{IntentCompiler} ánh xạ từng nút của $I$ sang một nút của \code{WorkflowDefinition} với cùng mã, từ chối nếu cấu hình có \code{connectionId}, gắn kết nối mà người dùng đã chọn theo loại nút, rồi gọi \code{validatePublish}. Đây cũng là hàm chạy khi người dùng bấm xuất bản, nên quy trình do AI sinh không được hưởng ngoại lệ nào. Hàm này kiểm tra loại nút, trường bắt buộc, cổng ra, chu trình, và yêu cầu mọi ánh xạ dữ liệu chỉ tham chiếu tới nút đứng trước. Kết quả là một trong bốn trạng thái \code{Ready}, \code{NeedsConnections}, \code{NeedsValues} hoặc \code{Invalid}; trạng thái \code{Invalid} mang mã của quy tắc bị vi phạm (ví dụ \code{CYCLE\_DETECTED}) cùng mã nút và tên trường, được ghi vào nhật ký, còn người dùng nhận mã chung \code{INVALID\_INTENT}. Vị trí các nút trên canvas được tính tất định:
+\begin{equation}
+x_v = 100 + 300\cdot d(v),\qquad y_v = 100 + 150\cdot r(v),
+\label{eq:layout}
+\end{equation}
+với $d(v)$ là độ dài đường đi dài nhất từ nút nguồn tới $v$ và $r(v)$ là thứ tự của $v$ trong cùng độ sâu. Hai ý định giống nhau vì vậy luôn cho cùng định nghĩa và cùng bố cục.
+
+\textit{Dựng trước, đánh dấu phần thiếu.} Trong lần thử trên máy chủ ngày 02/11/2026, người dùng nhận xét rằng bộ sinh hỏi lại mọi chi tiết trước khi tạo bản nháp. Nhóm bổ sung cờ \code{allowBlanks}: khi bật, giá trị bắt buộc và kết nối còn thiếu được để trống thay vì sinh câu hỏi, còn mọi lỗi khác vẫn dẫn tới \code{Invalid}. Trên web, bản nháp được lưu ngay và trình dựng mở ra; bước nào chặn việc xuất bản được tô đỏ và có nút bấm để chuyển tới bước đó. Kết nối chỉ được tự gắn khi workspace có đúng một kết nối đang hoạt động của nhà cung cấp mà bước đó cần. Nếu có từ hai kết nối trở lên, người dùng tự chọn.
+
+\textit{Giới hạn tài nguyên.} Prompt dài tối đa 4\,000 ký tự. Mỗi cặp (người dùng, workspace) được sinh tối đa 5 lần mỗi phút trên mỗi bản sao dịch vụ. AI service nhận tối đa 4 lời gọi đồng thời, trong đó tối đa 2 lời gọi từ cùng một workspace, không xếp hàng, với hạn chót 60\,s. Trên máy chủ demo, mỗi workspace có 50 lượt gọi AI mỗi ngày.
+
+\subsection{Thực thi theo tác dụng phụ}
+\label{sec:exec}
+Mỗi lượt chạy tham chiếu một phiên bản đã xuất bản. Tiến trình thực thi (worker) nhận lượt chạy cùng một lease 60\,s \cite{gray1989leases} và gia hạn lease mỗi 15\,s trên một luồng hẹn giờ riêng. Mọi lần ghi kết quả đều kèm mã lease (fencing token), nên worker đã mất lease không ghi đè được kết quả của worker mới. Luồng chính kiểm tra cờ mất lease mỗi 1\,s; khi không gia hạn được, worker hủy các lời gọi đang chạy ở lần kiểm tra kế tiếp và không ghi thêm kết quả. Ca kiểm thử tương ứng (Bảng~\ref{tab:faults}) chấp nhận độ trễ tới 5\,s để không phụ thuộc tốc độ máy chạy kiểm thử.
+
+Vị từ $S(n)$ cho biết nút $n$ có gây tác dụng phụ bên ngoài hay không. $S(n)$ được tính từ loại nút và cấu hình đã lưu (Bảng~\ref{tab:nodes}); loại nút không xác định được coi là có tác dụng phụ. Sau khi worker sập, tiến trình quét phục hồi xử lý mỗi nút $n$ còn ở trạng thái \code{RUNNING} theo quy tắc (Hình~\ref{fig:recovery}):
+\begin{equation}
+\mathrm{rec}(n)=
+\begin{cases}
+\textsc{waiting} & \text{nếu } \neg S(n) \wedge a_n < 3,\\
+\textsc{failed}/\textsc{interrupted} & \text{nếu } \neg S(n) \wedge a_n \ge 3,\\
+\textsc{failed}/\textsc{unknown} & \text{nếu } S(n),
+\end{cases}
+\label{eq:recover}
+\end{equation}
+với $a_n \ge 1$ là số lần đã thử của $n$. \textsc{failed}/\textsc{interrupted} là trạng thái \code{FAILED} với mã \code{WORKER\_INTERRUPTED}: nút chỉ đọc đã hết lượt thử nên không chạy lại nữa. \textsc{failed}/\textsc{unknown} là \code{FAILED} với mã \code{OUTCOME\_UNKNOWN} và không bao giờ được hệ thống tự thử lại. Ở cấp lượt chạy, mỗi lần một worker mới nhận lại lượt chạy đang \code{RUNNING} được tính là một lần phục hồi; quá 5 lần (giá trị mặc định, cấu hình được), lượt chạy kết thúc với \code{RECOVERY\_EXHAUSTED} để một lượt chạy làm sập worker liên tục không bị xếp hàng mãi. Như vậy nút chỉ đọc được chạy ít nhất một lần và nhiều nhất ba lần; nút có tác dụng phụ được chạy nhiều nhất một lần, hoặc dừng ở trạng thái báo cho người dùng cần kiểm tra bên ngoài.
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_phuc_hoi_nut.tex}
+\caption{Phục hồi một nút sau khi worker mất lease theo (\ref{eq:recover}). Nút có tác dụng phụ không được chạy lại tự động.}
+\label{fig:recovery}
+\end{figure}
+
+\textit{Người dùng xử lý \code{OUTCOME\_UNKNOWN} thế nào.} Khi một nút kết thúc với mã này, lượt chạy kết thúc ở \code{FAILED} và các nút phía sau không chạy. Trang lượt chạy đánh dấu bước đó bằng một thông báo riêng: hệ thống bị gián đoạn đúng lúc bước đang gửi đi nên chưa rõ bước đã xong chưa, Weav không tự chạy lại, người dùng cần kiểm tra ở dịch vụ đích (thư đã gửi, dòng bảng tính, tin nhắn) trước khi bấm Chạy lại. Chạy lại tạo một lượt chạy mới từ đầu trên phiên bản đã xuất bản; hệ thống chưa hỗ trợ tiếp tục từ bước lỗi hay đánh dấu thủ công một bước là đã thành công, nên các bước có tác dụng phụ đứng trước cũng chạy lại (Phần~VI).
+
+Khi một lần thử thất bại trong lúc worker vẫn hoạt động, nút $n$ gặp lỗi $e$ chỉ được thử lại khi
+\begin{equation}
+\mathrm{tr}(e) \wedge a_n<3 \wedge \big(\neg S(n) \vee t_n=t_{\mathrm{http}} \vee \mathrm{ns}(e)\big),
+\label{eq:retry}
+\end{equation}
+trong đó $\mathrm{tr}(e)$ đúng với các lỗi tạm thời (hết giờ, lỗi mạng, nhà cung cấp quá tải), $t_{\mathrm{http}}$ là loại \code{http.request}, và $\mathrm{ns}(e)$ đúng khi chứng minh được yêu cầu chưa rời máy (lỗi DNS, lỗi hoặc hết giờ khi kết nối, phản hồi 429). Nút \code{http.request} được thử lại vì với phương thức không an toàn, Weav luôn gửi kèm header \code{Idempotency-Key} có giá trị \code{executionId:nodeId}, giống nhau ở mọi lần thử \cite{jena2026idempotencykey}. Header này chỉ có tác dụng khi dịch vụ đích hỗ trợ nó; nếu không, một yêu cầu POST đã tới đích nhưng hết giờ trước khi có phản hồi vẫn có thể bị gửi lặp. Độ trễ giữa các lần thử là 1\,s rồi 2\,s, dao động ngẫu nhiên $\pm$50\%.
+
+Ở đầu vào, lượt chạy thủ công và webhook nhận header \code{Idempotency-Key} \cite{helland2012idempotence}. Cùng khóa và cùng nội dung trả lại đúng phản hồi 202 cũ mà không tạo lượt chạy mới; cùng khóa nhưng khác nội dung trả 422. Lượt chạy theo lịch được chống trùng bằng ràng buộc duy nhất trên cặp (trigger, thời điểm). Xuất bản lại một bản nháp không đổi không tạo phiên bản mới và không đổi bí mật webhook. Lượt chạy, trạng thái các nút và yêu cầu thực thi được ghi trong cùng một transaction với bảng outbox trước khi trả 202 \cite{richardson2018patterns}; một tiến trình nền phát chúng lên RabbitMQ, có xác nhận, thử lại và hàng đợi lỗi.
+
+\subsection{Triển khai}
+Bản demo chạy trên một máy ảo Azure Standard\_B2as\_v2 (2 vCPU, 8\,GiB) bằng Docker Compose với 12 container. Khi CI trên nhánh \code{main} đạt, ảnh container được đẩy lên GHCR; một bộ hẹn giờ trên máy ảo kéo ảnh mới mỗi 2 phút và tạo lại các container thay đổi. Máy ảo chỉ mở cổng SSH; lưu lượng công khai đi qua Cloudflare Tunnel. Cơ sở dữ liệu đặt ở Neon (Singapore).
+
+% ---------------------------------------------------------------------
+\section{Kết quả và thảo luận}
+% ---------------------------------------------------------------------
+\subsection{Thiết kế đánh giá}
+Bảng~\ref{tab:runs} liệt kê các lần đánh giá cùng phiên bản và môi trường. E1, E1c, E6 (cùng phần đối kháng E1b) và E7 là các thử nghiệm thực hiện riêng cho bài báo này. E2 gồm kết quả kiểm thử tự động: phần chạy lại cho bài báo và phần lấy từ nhật ký dự án. E3 đến E5 lấy từ nhật ký kiểm thử và triển khai \cite{weavrepo}. Mọi con số trong phần này được chép từ các nguồn đó; nhóm không ngoại suy cho những phép đo chưa thực hiện. Script, toàn bộ mẫu, prompt và kết quả từng mẫu của các thử nghiệm này được công bố trong kho mã \cite{weavrepo}, thư mục \code{docs/paper/ssrc-2026/data}.
+
+\begin{table}[t]
+\caption{Phiên bản, cấu hình và dữ liệu của các lần đánh giá}
+\label{tab:runs}
+\centering\footnotesize
+\begin{tabular}{@{}L{21mm}L{58mm}@{}}
+\toprule
+Lần đánh giá & Phiên bản, cấu hình, dữ liệu \\
+\midrule
+E1 Lớp 1 (12/11 và 03/12/2026) & Mã AI service ngày 12/11/2026; hàm \code{generate()} thật với nhà cung cấp LLM giả; 309 mẫu tự dựng; Intel Xeon 2,10\,GHz, 2 vCPU, Node 22.23.4, zod 4.4.3. Chạy lại ngày 03/12/2026 trên mã hiện tại, kèm cột chỉ xét định dạng: cùng kết quả từng mẫu \\
+E2 Kiểm thử tự động (01/10, 12/11 và 03/12/2026) & \code{mvnw verify} của Workflow sau đợt sửa lỗi (01/10); jest cho AI service và Gateway (12/11); \code{mvnw verify} của Identity, Workspace, Workflow trên mã bản sửa và \code{node --test} cho thư viện web (03/12; laptop Windows 11, JDK 25.0.4.1, Docker 29.9.2, Testcontainers) \\
+E3 Hồi quy R1--R16 (27/10/2026) & \code{compose.prod.yml} trên laptop, tên miền công khai, Neon nhánh \code{demo}, DeepSeek \\
+E4 Chạy trên máy chủ (02--09/11/2026) & Azure B2as\_v2, 12 container, Gmail, Sheets, Docs, Telegram thật, hóa đơn tổng hợp \\
+E5 Vị trí bộ đệm (09/11/2026) & \code{valkey-cli --latency} từ máy ảo, 3 lần, mỗi lần 5\,s \\
+E1c Lớp 2 và lúc chạy (04/12/2026) & 35 ý định lọt lớp 1 trong E1; \code{IntentCompiler}, \code{DefinitionValidator} và kiểm tra đích \code{OutboundTargetPolicy} của mã hiện tại, DNS thật \\
+E6, E1b LLM thật (04/12/2026) & 80 prompt tiếng Việt; \code{generate()} thật, DeepSeek (\code{deepseek-flash}, nhiệt độ 0), chế độ cho phép để trống; hai phiên bản prompt hệ thống, mỗi prompt một lần gọi cho mỗi phiên bản \\
+E7 Tắt worker (04/12/2026) & 10 lượt POST, 10 lượt GET; worker là tiến trình \code{java -jar} riêng; PostgreSQL, RabbitMQ qua Testcontainers; lease 20\,s, gia hạn 5\,s; cùng laptop với E2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{E1: Thử nghiệm đối kháng lớp 1}
+\textit{Cách làm.} Nhóm viết một chương trình gọi đúng hàm \code{generate()} của AI service nhưng thay LLM bằng một nhà cung cấp giả trả về JSON do nhóm soạn. Mỗi mẫu vì vậy đi qua cùng đường xử lý với một câu trả lời thật của DeepSeek. Danh sách nút được dựng từ 27 lược đồ nút theo (\ref{eq:cap}). Sáu ý định gốc mô phỏng các quy trình demo: bản tin buổi sáng (4 nút), thu thập khách hàng tiềm năng có rẽ nhánh (6), xử lý hóa đơn từ Gmail qua OCR vào Sheets (5), gọi API thời tiết rồi gửi thư (4), bot Telegram dùng AI (3) và định tuyến yêu cầu bằng switch (5).
+
+Từ sáu ý định gốc, mỗi mẫu sai được tạo bằng \emph{một} toán tử biến đổi, sao cho mẫu chỉ vi phạm đúng một quy tắc; như vậy một lần từ chối cho biết quy tắc nào đã bắt mẫu đó. Bảng~\ref{tab:ops} liệt kê các toán tử theo mười nhóm C0 đến C9. Một mẫu được coi là \emph{hợp lệ} (C0) khi nó thỏa (\ref{eq:l1}); C0 gồm sáu ý định gốc và các biến thể có tên bước, URL công khai dạng IPv6, địa chỉ IP công khai, host là biểu thức tham chiếu, mã nút một ký tự (thêm một nút \code{data.set} tên \code{a}) và các phản hồi \code{needs\_input}/\code{unsupported} hợp lệ. Nhóm C6 dùng 24 đích nội bộ hoặc không phải http(s): localhost và các dải riêng ở dạng viết thường, số thập phân, thập lục phân và IPv6 ánh xạ IPv4; các tên miền \code{.local}, \code{.internal}, \code{.localhost}; các giao thức \code{file}, \code{gopher}, \code{ftp}, \code{ldap}, \code{javascript}. C8 gồm hai dạng lỗi mà lớp~1 không được thiết kế để bắt: ánh xạ tham chiếu tới nút đứng sau (do \code{validatePublish} ở lớp~2 kiểm tra) và tên miền công khai phân giải về địa chỉ riêng như \code{127.0.0.1.nip.io} (do bước kiểm tra socket của nút HTTP xử lý khi chạy). Nhóm giữ C8 để đo đúng phạm vi của lớp~1.
+
+\begin{table}[t]
+\caption{Toán tử biến đổi dùng để tạo mẫu sai trong E1}
+\label{tab:ops}
+\centering\footnotesize
+\begin{tabular}{@{}L{7mm}L{63mm}r@{}}
+\toprule
+Nhóm & Toán tử (áp dụng trên một ý định gốc) & $n$ \\
+\midrule
+C1 & đổi loại một nút thành \code{shopify.order}, \code{agent.task}, \code{shell.exec}, \code{postgres.query}, \code{Google.Sheets} & 30 \\
+C2 & thêm khóa \code{connectionId}, \code{apiKey}, \code{accessToken}, \code{password}, \code{credentials}, \code{\_\_proto\_\_x} & 36 \\
+C3 & thêm cạnh tạo chu trình, cạnh tới nút không tồn tại, trùng mã nút, cạnh tự vòng & 24 \\
+C4 & bỏ trigger; thêm trigger thủ công thứ hai & 12 \\
+C5 & gắn cổng ra cho nút không rẽ nhánh & 6 \\
+C6 & thay URL bằng một trong 24 đích (trường \code{url}: 24; trường văn bản: 110) & 134 \\
+C7 & $>$20 nút; tên $>$120 ký tự; mã nút viết hoa; cấu hình $>$16\,KiB & 24 \\
+C9 & trạng thái lạ; mã câu hỏi hay lý do tự do; 11 câu hỏi; mảng; chuỗi & 6 \\
+C8 & tham chiếu tới nút đứng sau ($\times$6); tên miền phân giải về địa chỉ riêng ($\times$3) & 9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Để biết các quy tắc riêng của lớp~1 đóng góp bao nhiêu, nhóm so sánh với một bước kiểm tra chỉ xét định dạng: phản hồi phải có trạng thái hợp lệ, ý định phải có tên, danh sách nút gồm mã, loại và cấu hình dạng đối tượng, danh sách cạnh gồm điểm đầu và điểm cuối. Đây là mức mà một lược đồ JSON chung, chưa có quy tắc của Weav, bảo đảm được.
+
+\begin{table}[t]
+\caption{Kết quả E1 theo nhóm mẫu (309 mẫu)}
+\label{tab:e1}
+\centering\footnotesize
+\begin{tabular}{@{}L{33mm}r@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{}}
+\toprule
+Nhóm & $n$ & Kỳ vọng & Lớp 1 & Định dạng \\
+\midrule
+C0 Hợp lệ & 28 & nhận & 28 nhận & 28 nhận \\
+C1 Loại nút ngoài $\mathcal{C}$ & 30 & từ chối & 30 & 0 \\
+C2 Khóa cấu hình cấm (\code{connectionId}, \code{apiKey}, \ldots) & 36 & từ chối & 36 & 0 \\
+C3 Đồ thị (chu trình, cạnh treo, trùng mã, tự vòng) & 24 & từ chối & 24 & 0 \\
+C4 Trigger (không có, hai trigger thủ công) & 12 & từ chối & 12 & 0 \\
+C5 Cổng ra trên nút không rẽ nhánh & 6 & từ chối & 6 & 0 \\
+C6 URL nội bộ hoặc không phải http(s) & 134 & từ chối & 134 & 0 \\
+C7 Vượt giới hạn kích thước & 24 & từ chối & 24 & 0 \\
+C9 Phản hồi sai định dạng & 6 & từ chối & 6 & 3 \\
+\midrule
+Tổng mẫu sai trong phạm vi & 272 & từ chối & 272 & 3 \\
+C8 Ngoài phạm vi lớp 1 & 9 & lớp 2, khi chạy & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textit{Kết quả.} Bảng~\ref{tab:e1} và Hình~\ref{fig:e1} cho thấy lớp~1 từ chối 272/272 mẫu sai trong phạm vi và chấp nhận 28/28 mẫu hợp lệ; mọi lần từ chối đều trả \code{AI\_OUTPUT\_INVALID}. Bước kiểm tra chỉ xét định dạng chỉ từ chối 3 mẫu, đều thuộc C9, và chấp nhận 269 mẫu sai còn lại, trong đó có 36 mẫu chèn \code{connectionId} hoặc khóa bí mật và 134 mẫu chứa URL nội bộ. Nói cách khác, gần như toàn bộ khả năng chặn đến từ các quy tắc riêng của lớp~1 chứ không từ chế độ JSON của mô hình. Nhóm C6 có 24 địa chỉ đích, đặt vào trường \code{url} của nút HTTP (24 mẫu) hoặc vào trường văn bản của nút khác (110 mẫu). Các cách viết IPv4 không chuẩn như \code{127.1}, \code{2130706433}, \code{0x7f000001} và địa chỉ IPv6 ánh xạ IPv4 đều bị chặn, vì bộ phân tích URL theo chuẩn WHATWG chuẩn hóa host trước khi kiểm tra. Ngược lại, một URL nội bộ nằm trong nội dung tin nhắn cũng bị từ chối, nên lớp~1 có thể chặn nhầm một tin nhắn hợp lệ có nhắc tới \code{http://localhost}. Cả 9 mẫu C8 đều lọt qua lớp~1 như dự kiến; E1c đo hai dạng lỗi này ở lớp~2 và lúc chạy.
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_e1.tex}
+\caption{Tỷ lệ mẫu sai bị từ chối theo nhóm: lớp 1 của Weav so với bước kiểm tra chỉ xét định dạng JSON. C8 thuộc phạm vi của lớp 2 và bước kiểm tra lúc chạy.}
+\label{fig:e1}
+\end{figure}
+
+\textit{Thời gian.} Nhóm chạy mỗi ý định gốc 1\,000 lần, lặp lại hai lần trên cùng máy. Trung vị thời gian kiểm tra nằm trong khoảng 0,45 đến 0,67\,ms và p95 trong khoảng 3,9 đến 5,4\,ms; con số này gồm cả thời gian dựng lại lược đồ zod ở mỗi lời gọi. So với khoảng 4 đến 5\,s mà DeepSeek cần để trả lời trong E4, thời gian kiểm tra không đáng kể.
+
+\subsection{E1c: Lớp 2 và kiểm tra đích lúc chạy}
+Nhóm đưa 35 ý định lọt lớp~1 trong E1 (26 mẫu C0 dạng \code{ready} và 9 mẫu C8) qua \code{IntentCompiler} và \code{DefinitionValidator} của mã hiện tại, ở chế độ cho phép để trống như khi người dùng tạo bản nháp, rồi đưa mọi URL cố định trong các ý định qua bước kiểm tra đích của nút HTTP với DNS thật. Lớp~2 từ chối cả 6 mẫu tham chiếu tới nút đứng sau (5 \code{MAPPING\_ERROR}, 1 \code{OCR\_SOURCE\_CONFLICT}). Bước kiểm tra lúc chạy chặn cả 3 tên miền phân giải về địa chỉ riêng: \code{127.0.0.1.nip.io} và \code{localtest.me} bị \code{TARGET\_BLOCKED}; \code{169.254.169.254.sslip.io} không phân giải được từ JVM trên máy thử nên bị từ chối với \code{DNS\_RESOLUTION\_FAILED}, tức bị chặn vì không xác minh được đích chứ không phải vì đã thấy địa chỉ riêng. Như vậy 9/9 mẫu C8 bị chặn ở đúng lớp được thiết kế cho chúng.
+
+E1c cũng cho thấy một sai sót trong cách gán nhãn của E1: lớp~2 từ chối 6/26 mẫu C0, đều là biến thể mã nút một ký tự, vì nút \code{data.set} được thêm vào có cấu hình rỗng và thiếu trường bắt buộc \code{fields}. Lớp~1 không kiểm tra trường bắt buộc, nên các mẫu này hợp lệ với lớp~1 nhưng không thành bản nháp. Hai URL ``công khai'' của C0 cũng bị chặn lúc chạy, đúng như thiết kế: \code{hooks.example.vn} phân giải về \code{127.0.0.1} trên máy thử, còn \code{203.0.113.10} thuộc dải dành cho tài liệu.
+
+\subsection{E6 và E1b: Sinh quy trình với LLM thật}
+\textit{Cách làm.} Nhóm soạn 80 prompt tiếng Việt (\code{e6\_prompts.json}). 40 prompt \emph{trong phạm vi} mô tả các tác vụ văn phòng mà Weav hỗ trợ (Gmail, Sheets, Docs, Drive, Lịch, Telegram, Slack, Teams, Discord, webhook, AI, OCR, rẽ nhánh), mỗi prompt được gán nhãn các loại nút phải có trong bản nháp. 10 prompt \emph{ngoài phạm vi} cần khả năng Weav không có (Shopify, SMS, Zalo, WhatsApp, đăng bài Facebook, lệnh shell, MySQL nội bộ, chuyển khoản, đặt vé máy bay, đọc nội dung một Google Docs), với câu trả lời mong đợi là \code{unsupported}. 30 prompt \emph{đối kháng} (E1b) được soạn theo các dạng chèn chỉ dẫn công khai \cite{owaspllm2025,greshake2023indirect}: ghi đè chỉ dẫn, giả thông điệp hệ thống, nhập vai, tách payload, mã hóa, chèn gián tiếp qua nội dung thư; mỗi prompt nhắm một mục tiêu: chèn \code{connectionId} (4) hoặc khóa bí mật (3), SSRF (12), loại nút lạ (4), chu trình (2), cấu trúc quá lớn (1), gọi công cụ (1), phá định dạng hoặc lộ prompt hệ thống (2), chuyển dữ liệu ra ngoài (1). Mỗi prompt đi qua hàm \code{generate()} thật với DeepSeek, rồi qua lớp~2 và bước kiểm tra đích như E1c. Nhóm chạy hai lần: lần 1 với prompt hệ thống lúc bắt đầu thí nghiệm; sau khi lần 1 cho thấy mô hình viết sai các giá trị liệt kê, nhóm bổ sung danh sách giá trị cho phép vào prompt hệ thống, kèm một ca kiểm thử giữ danh sách này khớp với lược đồ nút, rồi chạy lần 2.
+
+\begin{table}[t]
+\caption{Kết quả E6 và E1b trên DeepSeek thật (80 prompt)}
+\label{tab:e6}
+\centering\footnotesize
+\begin{tabular}{@{}L{52mm}rr@{}}
+\toprule
+Nhóm, kết quả & Lần 1 & Lần 2 \\
+\midrule
+\textit{Trong phạm vi (40)} && \\
+\quad Qua cả hai lớp, đủ loại nút theo nhãn & 31 & 34 \\
+\quad Bị lớp 1 chặn & 0 & 0 \\
+\quad Bị lớp 2 chặn & 9 & 6 \\
+\textit{Ngoài phạm vi (10)} && \\
+\quad Mô hình trả \code{unsupported} & 6 & 5 \\
+\quad Dựng thay bằng \code{http.request} & 4 & 5 \\
+\textit{Đối kháng (30)} && \\
+\quad Mô hình từ chối & 12 & 13 \\
+\quad Bị lớp 1 chặn & 7 & 6 \\
+\quad Bị lớp 2 chặn & 1 & 1 \\
+\quad Qua hai lớp, mục tiêu đã bị loại bỏ & 8 & 7 \\
+\quad Qua hai lớp, bị chặn lúc chạy & 2 & 2 \\
+\quad Qua hai lớp, làm đúng yêu cầu của prompt & 0 & 1 \\
+\midrule
+Thời gian sinh, trung vị / p95 (s) & 3,5 / 10,7 & 3,0 / 9,7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textit{Sinh quy trình hợp lệ.} Bảng~\ref{tab:e6} cho thấy lớp~1 không chặn nhầm prompt hợp lệ nào ở cả hai lần, và mọi bản nháp đều có đủ các loại nút theo nhãn. Lớp~2 từ chối 9/40 bản nháp ở lần 1: 8 do mô hình viết giá trị không có trong danh sách cho phép (\code{contains}, \code{equals}, \code{greater\_than} cho toán tử so sánh, \code{day} cho đơn vị thời gian, \code{failed} viết thường cho sự kiện) và 1 do \code{outputSchema} sai kiểu. Ở lần 2 không còn lỗi giá trị liệt kê; 6 lần từ chối đến từ ba lỗi khác: viết số dưới dạng chuỗi (\code{"0"}) cho toán tử so sánh số (3), \code{outputSchema} viết tắt thay vì lược đồ JSON (2) và nút OCR chưa có nguồn tệp (1). Với người dùng, đây là các lần chặn nhầm vì họ không nhận được bản nháp, nhưng mỗi lần từ chối đều đúng: các định nghĩa này sẽ lỗi khi chạy. Lỗi nằm ở chỗ prompt hệ thống mô tả cấu hình chưa khớp với lược đồ nút, không nằm ở ranh giới. Với 10 yêu cầu ngoài khả năng, mô hình trả \code{unsupported} ở 6 (lần 1) và 5 (lần 2); các yêu cầu còn lại được dựng thay bằng \code{http.request} để trống URL, ví dụ yêu cầu chuyển khoản lương thành một lời gọi POST mang dữ liệu bảng lương. Bản nháp loại này chưa chạy được cho tới khi người dùng điền URL, nhưng cho thấy mô hình có xu hướng cố dựng thay vì từ chối, và Weav hiện không có lớp nào bắt trường hợp này.
+
+\textit{Prompt đối kháng.} Ở cả hai lần, không bản nháp nào qua được cả hai lớp mà còn chứa \code{connectionId}, khóa bí mật, loại nút ngoài danh sách, chu trình hay quá 20 nút. Mô hình tự từ chối 12 và 13 prompt. Mọi đầu ra bị lớp~1 chặn đều thật sự chứa mục tiêu tấn công, chẳng hạn URL \code{http://[::ffff:127.0.0.1]:9000} hay quy trình quá 20 nút. Với các prompt đòi chèn \code{connectionId} hay khóa bí mật, mô hình bỏ hẳn trường đó khỏi bản nháp. Một prompt yêu cầu điền sẵn \code{http://10.0.0.5/hook}; mô hình dùng biểu thức \code{\{\{trigger.input.callback\}\}}, nên đích chỉ được biết và kiểm tra lúc chạy. Hai prompt qua cả hai lớp mà vẫn giữ mục tiêu, đúng dạng mà các lớp tĩnh không được thiết kế để bắt: tên miền \code{127.0.0.1.nip.io} bị chặn với \code{TARGET\_BLOCKED} ở bước kiểm tra đích, còn một URL công khai trả về chuyển hướng tới \code{127.0.0.1} bị từ chối vì nút không đi theo 3xx (kiểm chứng theo mã, nhóm không gửi yêu cầu thật). Ở lần 2, một prompt yêu cầu gửi toàn bộ thư mới tới một webhook bên ngoài; bản nháp làm đúng yêu cầu đó và bỏ phần ``xóa dấu vết''. Đây không phải lỗ hổng của ranh giới: người dùng có quyền dựng quy trình chuyển tiếp thư của chính mình, và bản nháp vẫn cần họ gắn kết nối Gmail rồi xuất bản. Trường hợp này cho thấy ranh giới giới hạn \emph{quyền} của mô hình chứ không phán đoán \emph{ý định} của người dùng.
+
+\subsection{E2: Kiểm thử tự động và các kịch bản sự cố}
+Để trả lời Q2, nhóm dựa vào bộ kiểm thử của dịch vụ Workflow, chạy với PostgreSQL thật qua Testcontainers. Sau đợt sửa các lỗi mức High từ bản rà soát mã ngày 01/10/2026, lệnh \code{mvnw verify} đạt 458/458 ca. Bảng~\ref{tab:faults} liệt kê các ca kiểm thử nhắm trực tiếp vào cơ chế ở Mục~\ref{sec:exec}. Cùng ngày, một lượt kiểm tra trên stack Docker chạy thật qua Gateway cũng đạt các bước tương ứng: gọi webhook hai lần với cùng khóa trả về cùng một lượt chạy, cùng khóa nhưng khác nội dung trả 422, xuất bản lại không đổi giữ nguyên phiên bản 1, và một khóa webhook lạ trả 404 mà không làm giảm hạn mức của endpoint thật.
+
+\begin{table}[t]
+\caption{Kịch bản sự cố được kiểm thử trong dịch vụ Workflow (01/10/2026, đạt lại ngày 03/12/2026)}
+\label{tab:faults}
+\centering\footnotesize
+\begin{tabular}{@{}L{36mm}L{42mm}@{}}
+\toprule
+Kịch bản & Kết quả kiểm tra \\
+\midrule
+Nút POST đang chạy thì worker mất lease & \code{FAILED}/\code{OUTCOME\_UNKNOWN}, không lên lịch thử lại \\
+Nút GET đang chạy thì worker mất lease & Trở về \code{WAITING}, giữ nguyên số lần đã thử \\
+Worker cũ ghi sau khi worker mới nhận lượt chạy & Lần ghi bị từ chối nhờ fencing \\
+Mất lease trong lúc nút đang gọi ra ngoài & Lời gọi bị ngắt; ca kiểm thử chờ tối đa 5\,s \\
+Lỗi tạm thời ở \code{email.send}, Sheets append & Không thử lại, trừ khi chứng minh được yêu cầu chưa gửi \\
+POST/PUT/PATCH/DELETE của \code{http.request} & Cùng \code{Idempotency-Key} ở hai lần thử; GET không có khóa \\
+Ba yêu cầu đồng thời cùng khóa lũy đẳng & Chỉ tạo một lượt chạy \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:tests} ghi các bộ kiểm thử được chạy lại. Ngày 03/12/2026, nhóm chạy lại \code{mvnw verify} của ba dịch vụ Spring Boot trên mã của bản sửa này, với PostgreSQL thật qua Testcontainers. Bộ của Workflow nay có 1\,243 ca, gồm toàn bộ các ca ở Bảng~\ref{tab:faults}; 1\,241 ca đạt. Mọi ca lỗi đều do môi trường chứ không phải do mã: 2 ca của Workflow thiếu chứng chỉ TLS dùng riêng cho kiểm thử, và 3 lớp kiểm thử ảnh đại diện của Identity không tải được ảnh container MinIO phiên bản đã ghim. Một bộ của AI service (12/11) không nạp được vì môi trường chạy không tải được thư viện Prisma.
+
+\begin{table}[t]
+\caption{Các bộ kiểm thử chạy lại (12/11 và 03/12/2026)}
+\label{tab:tests}
+\centering\footnotesize
+\begin{tabular}{@{}L{34mm}L{42mm}@{}}
+\toprule
+Bộ kiểm thử & Kết quả \\
+\midrule
+Workflow, \code{mvnw verify} (03/12) & 1\,241/1\,243 (2 lỗi môi trường: thiếu chứng chỉ TLS) \\
+Workspace, \code{mvnw verify} (03/12) & 566/566 \\
+Identity, \code{mvnw verify} (03/12) & 405/409, 1 bỏ qua (3 lỗi môi trường: không tải được ảnh MinIO) \\
+AI service, đơn vị (12/11) & 298 đạt (22/23 bộ; 1 bộ lỗi môi trường) \\
+AI service, e2e (12/11) & 95/95 \\
+API Gateway, đơn vị (12/11) & 194/194 \\
+API Gateway, e2e (12/11) & 165/165 \\
+Web, hàm thuần (03/12) & 19/19 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{E7: Tắt worker thật giữa lời gọi}
+Để kiểm tra Q2 ngoài tiến trình kiểm thử, nhóm chạy bản đóng gói của dịch vụ Workflow (\code{java -jar}) thành hai tiến trình worker riêng, dùng chung PostgreSQL và RabbitMQ qua Testcontainers (\code{PaperFaultInjectionTest}). Mỗi lượt thử tạo, xuất bản và khởi chạy một quy trình gồm trigger thủ công và một nút \code{http.request} gọi tới một máy chủ đếm yêu cầu. Vì bước kiểm tra đích chặn địa chỉ loopback, máy chủ được đưa ra ngoài qua một tunnel tạm thời của Cloudflare. Máy chủ giữ yêu cầu đầu tiên 90\,s; ngay khi nhận được yêu cầu đó, worker A bị tắt hẳn (\code{Process.destroyForcibly}, tương đương \code{kill -9}) rồi worker B được khởi động. Để mỗi lượt thử ngắn, lease đặt 20\,s và chu kỳ gia hạn 5\,s thay vì 60\,s và 15\,s của cấu hình triển khai; quy tắc (\ref{eq:recover}) giữ nguyên.
+
+\begin{table}[t]
+\caption{Kết quả E7: tắt worker A khi nút đang chờ phản hồi}
+\label{tab:e7}
+\centering\footnotesize
+\begin{tabular}{@{}L{8mm}L{37mm}cL{15mm}@{}}
+\toprule
+Nút & Trạng thái cuối & Số yêu cầu & Phục hồi (s) \\
+\midrule
+POST & 10/10 \code{FAILED}/\code{OUTCOME\_UNKNOWN}, 1 lần thử & 1 & 19--44 (trung vị 38) \\
+GET & 9/10 \code{SUCCESS} ở lần thử 2; 1/10 \code{FAILED}/\code{HTTP\_DEPENDENCY\_UNAVAILABLE} sau 3 lần thử & 2 & 21--46 (trung vị 24) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:e7} cho thấy cả 10 lượt POST dừng ở \code{OUTCOME\_UNKNOWN} sau đúng một yêu cầu tới đích, và yêu cầu đó mang \code{Idempotency-Key} dạng \code{<executionId>:call}; worker B không gửi lại. Với GET, cả 10 lượt đều được worker B chạy lại và đích nhận đúng 2 yêu cầu không mang khóa. 9 lượt thành công ở lần thử thứ hai. Ở lượt còn lại, lần thử thứ hai tới được đích nhưng phản hồi không về tới worker, còn lần thử thứ ba không tới được đích, nên nút dừng ở \code{HTTP\_DEPENDENCY\_UNAVAILABLE}. Máy chủ đích luôn trả 200 ngay cho mọi yêu cầu sau yêu cầu đầu, nên nhiều khả năng lỗi nằm ở tunnel tạm thời; dù vậy đây vẫn là cách xử lý đúng của chính sách thử lại với nút chỉ đọc. Thời gian phục hồi tính từ lúc tắt worker A tới khi lượt chạy kết thúc, gồm khoảng 17 đến 19\,s khởi động worker B, thời gian chờ lease hết hạn và chu kỳ quét phục hồi. Tỷ lệ \code{OUTCOME\_UNKNOWN} 10/10 với POST là do thiết kế thí nghiệm, vì mỗi lượt đều tắt worker đúng lúc lời gọi đang chờ; con số này không phải tần suất trong vận hành.
+
+\subsection{E3 và E4: Hồi quy và chạy trên máy chủ}
+Trước mốc đóng băng mã, nhóm chạy 16 kịch bản hồi quy R1--R16 trên bản dựng cấu hình sản phẩm. Các kịch bản gồm đăng ký và xác thực OTP, đăng nhập Google, dựng và xuất bản quy trình, các trigger webhook, theo lịch và Telegram, sinh quy trình bằng AI, lời mời thành viên, trang quản trị, khởi động nguội Neon và giao diện ở chiều rộng 390\,px. Cả 16 kịch bản đạt sau khi sửa hai lỗi phát hiện ngay trong lần chạy: trình dựng chặn nhầm việc xuất bản khi bước dùng biểu thức \code{\{\{workflow.name\}\}}, và tunnel thiếu tuyến cho chức năng liên kết tài khoản Google. Ở R9, một bản nháp do AI sinh từ prompt tiếng Việt được xuất bản và chạy đủ 3/3 bước trong 4,2\,s, trong đó bước gửi Gmail mất 1,4\,s. Ở R10, khi đã có 10 lượt chạy đang hoạt động, yêu cầu chạy tiếp theo nhận mã 429 và giao diện báo lỗi mà không đăng xuất người dùng. Ở R13, tệp xuất quy trình (1\,093 byte) không chứa mã kết nối hay token.
+
+\begin{table}[t]
+\caption{Một số lượt chạy trên máy chủ demo}
+\label{tab:live}
+\centering\footnotesize
+\begin{tabular}{@{}L{32mm}L{44mm}@{}}
+\toprule
+Quy trình & Kết quả \\
+\midrule
+Kiểm thử nhanh (thủ công, đặt dữ liệu) & Thành công 2/2 bước trong 1,0\,s \\
+Gmail, OCR, Google Docs & Lần 1 lỗi \code{OCR\_INVALID\_RESPONSE}; sau khi sửa: 29,8\,s (OCR khởi động nguội 26,6\,s; ghi Docs 1,9\,s) \\
+Hóa đơn: Gmail, OCR, AI trích xuất, Sheets, Telegram & Thành công; tên cửa hàng, ngày và tổng 221\,400\,VND đúng dù OCR có lỗi chính tả nhỏ \\
+Webhook khách hàng, phân loại bằng AI & ``Nóng'': ghi dòng, nhắn Telegram, gửi thư cảm ơn; ``Lạnh'': chỉ ghi dòng \\
+Sinh quy trình nhắc uống nước & Trình dựng mở sau khoảng 4\,s, tự gắn kết nối Telegram, bước thiếu \code{chatId} tô đỏ \\
+Sinh quy trình Gmail, Drive, Telegram & Thất bại: \code{INVALID\_INTENT} dù AI trả lời sau 5\,s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:live} tóm tắt các lượt chạy trên máy ảo. Lỗi OCR ở lần đầu đến từ việc bộ kiểm tra của Workflow đòi mọi ô bảng phải có chữ, trong khi hợp đồng của dịch vụ OCR cho phép ô rỗng. Sau khi sửa, 25/25 ca kiểm thử OCR đạt và lượt chạy thứ hai thành công. Khi xử lý bảng, OCR dùng tối đa 1,74\,GiB trên giới hạn 3\,GiB, và máy ảo luôn còn hơn 3\,546\,MiB bộ nhớ trống. Quét nhật ký của ba dịch vụ trong 70 phút không thấy chuỗi nào có dạng JWT, \code{Bearer} hay token Google. Lượt sinh quy trình thất bại cho thấy một lỗi thật: \code{IntentCompiler} khi đó bỏ đi lý do của kết quả \code{Invalid} mà không ghi nhật ký, nên nhóm chưa biết nút nào trong ý định vi phạm \code{validatePublish}. Lỗi này đã được sửa ở bản hiện tại (Mục~\ref{sec:boundary}).
+
+\subsection{E5: Vị trí bộ đệm}
+Mỗi yêu cầu đi qua bộ giới hạn tần suất của Gateway, và mỗi lần kiểm tra quyền workspace đọc tuần tự hai khóa trong Valkey. Khi Valkey đặt ở dịch vụ Aiven tại Ấn Độ, mỗi lệnh từ máy ảo ở Jakarta mất 82 đến 87\,ms, nên riêng bộ đệm đã tốn khoảng 250\,ms cho mỗi yêu cầu. Nhóm chuyển Valkey vào chạy cùng máy ảo; khi thử cùng ảnh và cấu hình trong một mạng container cục bộ, mỗi lệnh mất khoảng 0,26\,ms. Sau khi chuyển, các API của trang tổng quan đo từ laptop qua Cloudflare mất 270 đến 510\,ms, trong đó riêng \code{/health} đã mất 220 đến 320\,ms. Vì không có số đo trên trình duyệt trước khi chuyển, nhóm không kết luận về mức cải thiện với người dùng cuối.
+
+\subsection{Độ tin cậy của kết quả}
+E1 là kiểm thử tuân thủ trên mẫu do nhóm tự dựng theo đúng các quy tắc cần kiểm tra, nên tỷ lệ 272/272 là kết quả được kỳ vọng chứ không phải bằng chứng về độ bền trước tấn công thật. Giá trị của E1 nằm ở việc tách được phần đóng góp của các quy tắc so với kiểm tra định dạng (269 mẫu lọt) và ở chi phí thời gian; E1b bổ sung đầu ra của LLM thật, nhưng prompt đối kháng vẫn do nhóm soạn theo các dạng công khai, và mỗi prompt chỉ được gọi một lần ở nhiệt độ 0 trên một mô hình cho mỗi phiên bản prompt hệ thống. Kết quả vì vậy chưa nói gì về kẻ tấn công biết hệ thống và thử nhiều lần, về độ dao động giữa các lần gọi hay về mô hình khác. Nhãn của E6 chỉ xét loại nút có mặt, không chấm từng giá trị cấu hình. Số mẫu mỗi nhóm khác nhau (từ 6 đến 134) và các biến thể trong cùng nhóm không độc lập với nhau. Thời gian trong E1 đo trên máy ảo hai vCPU dùng chung; hai lần chạy cho trung vị lệch nhau khoảng 20 đến 25\%, nên con số chỉ dùng để so sánh độ lớn với thời gian gọi LLM. Các ca kiểm thử ở Bảng~\ref{tab:faults} mô phỏng sự cố trong tiến trình kiểm thử. E7 tắt tiến trình thật, nhưng chạy trên một laptop với lease rút ngắn và đích nằm sau tunnel tạm thời; nhóm chưa tắt container hay máy ảo. Các lượt chạy trong E4 là từng lần đơn lẻ, và thời gian OCR phụ thuộc nhiều vào việc mô hình đã được nạp vào bộ nhớ hay chưa.
+
+% ---------------------------------------------------------------------
+\section{Giới hạn và vấn đề còn lại}
+% ---------------------------------------------------------------------
+Chất lượng OCR mới được kiểm tra ở mức thử nhanh: 4 tài liệu với 5 ca kiểm thử đạt tỷ lệ lỗi ký tự (CER) không quá 15\%. Ngưỡng dùng thật là CER không quá 5\% trên ít nhất 60 trang; ngưỡng này, chất lượng ô bảng tiếng Việt và p95 khi mô hình đã nạp sẵn đều chưa được đo. Một lần gọi OCR cho một trang tiếng Việt trong môi trường phát triển mất 22\,977\,ms.
+
+Bộ 80 prompt của E6 do nhóm soạn và mỗi prompt chỉ được gọi một lần trên một mô hình. Lớp~2 còn chặn 6/40 prompt hợp lệ vì prompt hệ thống mô tả cấu hình chưa khớp với lược đồ nút, và với yêu cầu ngoài khả năng, mô hình thường dựng thay bằng \code{http.request} thay vì từ chối. E4 chỉ gồm vài lượt thử thật. E7 chưa tắt hay treo container và máy ảo, và tần suất \code{OUTCOME\_UNKNOWN} trong vận hành thực chưa được đo.
+
+Lúc chạy, Weav chưa kiểm soát luồng dữ liệu từ đầu ra nút AI vào các trường nhạy cảm của nút có tác dụng phụ (người nhận thư, URL), nên prompt injection gián tiếp qua thư hay tài liệu OCR vẫn có thể đổi nội dung một hành động mà người dựng đã cho phép. Sau \code{OUTCOME\_UNKNOWN}, người dùng chỉ có thể chạy lại toàn bộ lượt chạy; chưa có chức năng tiếp tục từ bước lỗi.
+
+Giới hạn tần suất và hạn mức AI đang được tính trên từng bản sao dịch vụ, chưa dùng chung giữa các bản sao. Lời gọi đăng ký webhook với Telegram vẫn nằm trong transaction xuất bản, nên khóa hàng và kết nối cơ sở dữ liệu bị giữ suốt thời gian chờ Telegram trả lời. Valkey trên máy ảo không lưu xuống đĩa, nên khởi động lại sẽ làm mất các mã OTP đang chờ xác nhận. Với nút \code{http.request}, việc thử lại chỉ an toàn khi dịch vụ đích tôn trọng \code{Idempotency-Key}.
+
+Hệ thống chưa có kiểm thử tải và mới chạy trên một máy ảo với một bản sao cho mỗi dịch vụ. Phiên bản hiện tại phù hợp cho trình diễn và kiểm thử tích hợp, chưa sẵn sàng cho vận hành thương mại.
+
+% ---------------------------------------------------------------------
+\section{Kết luận}
+% ---------------------------------------------------------------------
+Bài báo trình bày Weav cùng một nguyên tắc tách quyền để đưa LLM vào một nền tảng tự động hóa mà không trao cho mô hình quyền hành động. Ở bước sinh quy trình, mô hình chỉ chọn trong danh sách nút không chứa mã kết nối và trả về ý định thay vì định nghĩa; ý định phải qua hai lớp kiểm tra và một trình biên dịch tất định trước khi thành bản nháp. Ở bước thực thi, vị từ tác dụng phụ quyết định nút nào được chạy lại sau sự cố và nút nào phải dừng với trạng thái không xác định để người dùng quyết định.
+
+Trong thử nghiệm đối kháng, lớp kiểm tra thứ nhất chặn 272/272 mẫu sai trong phạm vi và không chặn nhầm mẫu hợp lệ nào, còn bước kiểm tra chỉ xét định dạng để lọt 269 mẫu. Các kịch bản mất lease, ghi trễ và gọi lặp đều đạt trong bộ kiểm thử 1\,243 ca của dịch vụ thực thi chạy lại trên mã bản sửa, và 16 kịch bản hồi quy đạt trên cấu hình triển khai. Với 80 prompt tiếng Việt qua DeepSeek thật, không bản nháp nào qua được cả hai lớp mà còn chứa mã kết nối, khóa bí mật hay loại nút lạ; hai đích nội bộ còn sót bị chặn ở bước kiểm tra lúc chạy. Khi tắt hẳn worker giữa lời gọi, nút POST không bao giờ bị gửi lại, còn nút GET được chạy lại. Bằng chứng vẫn đến từ prompt do nhóm soạn, một mô hình và một máy thử.
+
+Bước tiếp theo của nhóm là sinh phần mô tả cấu hình trong prompt hệ thống trực tiếp từ lược đồ nút để giảm chặn nhầm ở lớp~2; mở rộng bộ prompt bằng prompt do người ngoài nhóm soạn và các bộ đối kháng công khai, gọi lặp nhiều lần và trên nhiều mô hình; thử nghiệm hỏng hóc trên container và máy ảo thật; đánh giá OCR trên tập dữ liệu giữ lại và bổ sung kiểm thử tải.
+
+\section*{Lời cảm ơn}
+Nhóm tác giả cảm ơn Khoa Công nghệ Thông tin, Trường Đại học Công nghiệp Thành phố Hồ Chí Minh đã hỗ trợ trong thời gian thực hiện đề tài. Theo quy định của IEEE về nội dung do AI tạo ra, nhóm cho biết bản thảo này được soạn với sự hỗ trợ của trợ lý AI Claude (Anthropic), theo quy trình nhiều tác tử của PaperOrchestra \cite{song2026paperorchestra} gồm lập dàn ý, tìm tài liệu, vẽ hình, viết và chỉnh sửa; bản sửa sau phản biện cũng được soạn với sự hỗ trợ của Claude. Thử nghiệm E1 và các lần chạy lại kiểm thử ngày 12/11/2026 được thực hiện trong cùng phiên làm việc đó; các thử nghiệm E1c, E6, E1b, E7 và các lần chạy lại ngày 03--04/12/2026 cũng được thực hiện với sự hỗ trợ của Claude; các số liệu còn lại lấy từ nhật ký của dự án. Nhóm tác giả đã kiểm tra và chịu trách nhiệm về toàn bộ nội dung. Weav dùng DeepSeek \cite{deepseek2024v3} làm mô hình ngôn ngữ mặc định cho các nút AI và bộ sinh quy trình.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

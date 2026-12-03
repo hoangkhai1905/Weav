@@ -193,6 +193,10 @@ One log per feature, written by K or T (see `log_template.md`). Each member has 
 - 2026-W40: [notification-local-test-handoff.md](T/notification/2026-W40/notification-local-test-handoff.md): Nhật ký ngày 2026-09-29 — Notification local test handoff
 - 2026-W43: [dependency-security.md](T/notification/2026-W43/dependency-security.md): Nhật ký: bảo mật dependency notification-service
 
+### T/paper
+
+- [ssrc-revision.md](T/paper/ssrc-revision.md): Sửa bài báo SSRC theo phản biện (R1) — 2026-12-03
+
 ### T/web
 
 - [web-assistant-expand-avatar-menu.md](T/web/web-assistant-expand-avatar-menu.md): Nút toàn màn hình cho bot trợ lý và menu avatar trên topbar — 2026-11-16

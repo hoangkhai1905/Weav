@@ -1,0 +1,18 @@
+% fig_ranh_gioi_y_dinh_hai_lop — luồng sinh quy trình (2026-09-25-ai-service-v1-design.md, 2026-11-09-ai-generate-zapier-style-design.md)
+\begin{tikzpicture}[
+  font=\scriptsize, node distance=3mm,
+  stp/.style={draw, rounded corners=1.5pt, align=center, text width=59mm, inner sep=2pt, fill=white},
+  guard/.style={stp, fill=gray!12, very thick},
+  arr/.style={-{Stealth[length=1.5mm]}, semithick},
+  rej/.style={font=\tiny, align=left, text width=17mm, inner sep=1pt},
+]
+  \node[stp] (p) {Người dùng mô tả bằng tiếng Việt (\(\le\)4\,000 ký tự);\\Gateway \(\rightarrow\) Workflow kiểm quyền workspace và hạn mức};
+  \node[stp, below=of p] (c) {Workflow dựng \(\mathcal{C}\) theo (1): danh mục nút trừ nút không khả dụng, bỏ trường \texttt{connectionId}};
+  \node[stp, below=of c] (l) {AI service gọi LLM ở chế độ JSON, không công cụ, không thử lại\\\(\rightarrow\) \texttt{ready}(ý định) \(\mid\) \texttt{needs\_input}(mã) \(\mid\) \texttt{unsupported}(mã)};
+  \node[guard, below=of l] (g1) {\textbf{Lớp 1} (AI service, zod): loại nút \(\in\mathcal{C}\), khóa cấu hình hợp lệ, 2--20 nút, DAG, cổng ra, trigger, URL công khai http(s)};
+  \node[guard, below=of g1] (g2) {\textbf{Lớp 2} (Workflow): \texttt{IntentCompiler} ánh xạ 1:1, gắn kết nối, chạy \texttt{validatePublish} như quy trình do người dựng};
+  \node[stp, below=of g2] (d) {\texttt{Ready} \(\rightarrow\) lưu \textbf{bản nháp}, mở builder, tô đỏ bước còn thiếu\\AI không xuất bản, không chạy quy trình (BR08)};
+  \foreach \a/\b in {p/c, c/l, l/g1, g1/g2, g2/d} \draw[arr] (\a) -- (\b);
+  \draw[arr, densely dashed] (g1.east) -- ++(2.5mm,0) node[right, rej]{từ chối:\\\texttt{AI\_OUTPUT\_} \texttt{INVALID}};
+  \draw[arr, densely dashed] (g2.east) -- ++(2.5mm,0) node[right, rej]{từ chối:\\\texttt{INVALID\_} \texttt{INTENT}};
+\end{tikzpicture}

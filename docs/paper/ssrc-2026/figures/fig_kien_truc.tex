@@ -1,0 +1,41 @@
+% fig_kien_truc_tong_the — Kiến trúc và luồng giao tiếp (theo docs/architecture/overview.md)
+\begin{tikzpicture}[x=1mm, y=1mm,
+  font=\scriptsize,
+  box/.style={draw, rounded corners=1.5pt, minimum height=6.5mm, inner sep=1.5pt, align=center, fill=white},
+  svc/.style={box, fill=gray!10, minimum width=18mm, text width=17mm},
+  ext/.style={box, dashed, minimum width=18mm, text width=17mm},
+  arr/.style={-{Stealth[length=1.4mm]}, semithick},
+  evt/.style={-{Stealth[length=1.4mm]}, semithick, densely dashed},
+]
+  \node[box, minimum width=81mm] (cli) at (42,66) {Web \;·\; Admin \;·\; Mobile \;·\; người gọi webhook \;·\; Telegram};
+  \node[box, minimum width=81mm] (tun) at (42,57.5) {Cloudflare Tunnel (máy chủ không mở cổng vào)};
+  \node[svc, text width=79mm, minimum width=81mm] (gw) at (42,49) {API Gateway (NestJS): kiểm tra JWT, giới hạn kích thước và tần suất, định tuyến};
+  % core row
+  \node[svc] (id) at (10.5,36) {Identity\\{\tiny Spring Boot}};
+  \node[svc] (ws) at (31.5,36) {Workspace\\{\tiny Spring Boot}};
+  \node[svc] (wf) at (52.5,36) {Workflow\\{\tiny Spring Boot}};
+  \node[ext] (api) at (73.5,36) {Google, Telegram,\\HTTP bên ngoài};
+  % second row
+  \node[box, fill=gray!25, minimum width=39mm] (mq) at (21,21) {RabbitMQ \texttt{weav.events}};
+  \node[svc] (ai) at (52.5,21) {AI service\\{\tiny NestJS}};
+  \node[svc] (ocr) at (73.5,21) {OCR\\{\tiny FastAPI, ONNX}};
+  % third row
+  \node[svc] (nt) at (10.5,6) {Notification\\{\tiny NestJS}};
+  \node[ext] (st) at (31.5,6) {Neon, Valkey, R2\\{\tiny lưu trữ}};
+  \node[ext] (llm) at (52.5,6) {LLM\\{\tiny DeepSeek / BYOK}};
+  % public path
+  \draw[arr] (cli) -- (tun);
+  \draw[arr] (tun) -- (gw);
+  \foreach \t in {id, ws, wf} \draw[arr] (gw.south -| \t.north) -- (\t.north);
+  % service to service
+  \draw[arr] (wf.west) -- (ws.east);
+  \draw[arr] (wf.east) -- (api.west);
+  \draw[arr] (wf.south) -- node[right, font=\tiny]{Service JWT} (ai.north);
+  \draw[arr] (wf.south east) -- (ocr.north west);
+  \draw[arr] (ai) -- (llm);
+  % events
+  \draw[evt] (id.south) -- (id.south |- mq.north);
+  \draw[evt] (ws.south) -- (ws.south |- mq.north);
+  \draw[evt] (wf.south west) -- (mq.north east);
+  \draw[evt] (mq.south -| nt.north) -- node[right, font=\tiny]{sự kiện v2} (nt.north);
+\end{tikzpicture}
