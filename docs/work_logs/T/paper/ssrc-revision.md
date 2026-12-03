@@ -8,7 +8,7 @@
 | Múi giờ ghi log | `Asia/Saigon` |
 | Nhánh / commit đầu ngày | `feat/paper-revision-r1` từ `origin/dev` / `e2178f37` |
 | Người thực hiện | Trường, với AI agent (Claude Code) |
-| Trạng thái cuối ngày | `Đang tiếp tục` |
+| Trạng thái cuối ngày | `Xong, chờ biên dịch trên Overleaf` |
 | Phạm vi session | Giai đoạn 1 (sửa viết) và Giai đoạn 2 (sửa code) của kế hoạch trả lời phản biện A, B |
 | Liên kết | Trang chỉnh sửa bài trên SSRC FIT.IUH (submission 333); kế hoạch và đoạn sửa: `docs/paper/ssrc-2026/revision-r1.md` |
 
@@ -42,7 +42,7 @@
 | E1c, E6/E1b, E7 (04/12) | Xong | `data/e1c_results.json`, `e6_*`, `e6_r2_*`, `e7_results.json` |
 | AI service prompt test | PASS | jest `prompts.spec.ts` (thêm test enum); eslint sạch |
 | Biên dịch LaTeX | Chưa | Máy không có xelatex/bibtex; mới kiểm tra tĩnh (khóa trích dẫn, nhãn, ngoặc, môi trường) |
-| Commit | Chưa tạo | Chờ người dùng xem |
+| Commit | Đã tạo (04/12) | `ab75d098`, `20060c78`, `aa7e5c8d`, `fdf969f3` trên `feat/paper-revision-r1`; chưa push, chưa merge vào `dev` |
 
 ## 3. Quyết định
 
