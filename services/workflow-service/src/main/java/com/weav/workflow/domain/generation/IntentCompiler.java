@@ -50,7 +50,14 @@ public final class IntentCompiler {
     public record Missing(String type, String field) {
     }
 
-    public record Invalid() implements Compilation {
+    /**
+     * {@code reason}: a stable code saying which rule the intent broke (for logs and evaluation, never shown as text
+     * to the user); {@code detail}: the node id and field involved when known, else null.
+     */
+    public record Invalid(String reason, String detail) implements Compilation {
+        public Invalid(String reason) {
+            this(reason, null);
+        }
     }
 
     public record Position(int x, int y) {
@@ -79,7 +86,7 @@ public final class IntentCompiler {
                 || name.isBlank() || name.codePointCount(0, name.length()) > 120
                 || !(root.get("nodes") instanceof List<?> rawNodes) || rawNodes.size() < 2 || rawNodes.size() > 20
                 || !(root.get("edges") instanceof List<?> rawEdges) || rawEdges.isEmpty() || rawEdges.size() > 40) {
-            return new Invalid();
+            return new Invalid("INTENT_SHAPE");
         }
         List<WorkflowDefinition.Node> nodes = new ArrayList<>();
         Map<String, String> nodeNames = new LinkedHashMap<>();
@@ -88,14 +95,16 @@ public final class IntentCompiler {
         List<Map<String, Object>> configs = new ArrayList<>();
         for (Object raw : rawNodes) {
             if (!(raw instanceof Map<?, ?> node) || !(node.get("id") instanceof String id) || !NODE_ID.matcher(id).matches()
-                    || !(node.get("type") instanceof String type) || !(node.get("config") instanceof Map<?, ?> rawConfig)
-                    || rawConfig.containsKey("connectionId")) {
-                return new Invalid();
+                    || !(node.get("type") instanceof String type) || !(node.get("config") instanceof Map<?, ?> rawConfig)) {
+                return new Invalid("NODE_SHAPE");
+            }
+            if (rawConfig.containsKey("connectionId")) {
+                return new Invalid("CONNECTION_ID_IN_INTENT", id);
             }
             Map<String, Object> config = new LinkedHashMap<>();
             for (Map.Entry<?, ?> entry : rawConfig.entrySet()) {
                 if (!(entry.getKey() instanceof String key)) {
-                    return new Invalid();
+                    return new Invalid("NODE_SHAPE", id);
                 }
                 config.put(key, entry.getValue());
             }
@@ -120,11 +129,11 @@ public final class IntentCompiler {
         for (int i = 0; i < rawEdges.size(); i++) {
             if (!(rawEdges.get(i) instanceof Map<?, ?> edge) || !(edge.get("from") instanceof String from)
                     || !(edge.get("to") instanceof String to)) {
-                return new Invalid();
+                return new Invalid("EDGE_SHAPE");
             }
             Object port = edge.get("port");
             if (port != null && !(port instanceof String)) {
-                return new Invalid();
+                return new Invalid("EDGE_SHAPE");
             }
             edges.add(new WorkflowDefinition.Edge("e" + (i + 1), from, to, (String) port));
         }
@@ -133,7 +142,7 @@ public final class IntentCompiler {
         try {
             definition = new WorkflowDefinition("1.0", nodes, edges, Map.of());
         } catch (IllegalArgumentException exception) {
-            return new Invalid();
+            return new Invalid("DEFINITION_REJECTED");
         }
         List<ValidationIssue> issues = validator.validatePublish(definition);
         if (!issues.isEmpty()) {
@@ -146,7 +155,7 @@ public final class IntentCompiler {
                 String field = issue.field() != null && issue.field().startsWith("config.")
                         ? issue.field().substring("config.".length()) : null;
                 if (!"REQUIRED_FIELD_MISSING".equals(issue.code()) || type == null || field == null) {
-                    return new Invalid();
+                    return invalid(issue);
                 }
                 if (allowBlanks && (field.equals("connectionId") || askable(type, field))) {
                     continue;
@@ -156,7 +165,7 @@ public final class IntentCompiler {
                 } else if (askable(type, field) && values.size() < 10) {
                     values.add(new Missing(type, field));
                 } else {
-                    return new Invalid();
+                    return invalid(issue);
                 }
             }
             if (allowBlanks) {
@@ -167,6 +176,12 @@ public final class IntentCompiler {
                     : new NeedsValues(List.copyOf(values));
         }
         return new Ready(name, definition, layout(nodes, edges), Map.copyOf(nodeNames));
+    }
+
+    private static Invalid invalid(ValidationIssue issue) {
+        String detail = issue.nodeId() == null ? issue.field()
+                : issue.field() == null ? issue.nodeId() : issue.nodeId() + "." + issue.field();
+        return new Invalid(issue.code(), detail);
     }
 
     private static void fillAnswers(String id, String type, Map<String, Object> config, Map<String, String> answers) {

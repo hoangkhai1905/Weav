@@ -62,6 +62,24 @@ class IntentCompilerTest {
     }
 
     @Test
+    void anInvalidIntentSaysWhichRuleItBroke() {
+        assertEquals(new IntentCompiler.Invalid("INTENT_SHAPE"), compiler.compile("not an object", Map.of()));
+        assertEquals(new IntentCompiler.Invalid("NODE_SHAPE"), compiler.compile(intent(
+                List.of(node("Start!", "trigger.manual", Map.of()), node("a", "http.request", GET)),
+                List.of(edge("Start!", "a"))), Map.of()));
+        assertEquals(new IntentCompiler.Invalid("CONNECTION_ID_IN_INTENT", "a"), compiler.compile(intent(
+                List.of(node("start", "trigger.manual", Map.of()), node("a", "http.request",
+                        Map.of("method", "GET", "url", "https://e.com", "connectionId", UUID.randomUUID().toString()))),
+                List.of(edge("start", "a"))), Map.of()));
+        assertEquals(new IntentCompiler.Invalid("CYCLE_DETECTED", "edges"), compiler.compile(intent(
+                List.of(node("start", "trigger.manual", Map.of()), node("a", "http.request", GET), node("b", "http.request", GET)),
+                List.of(edge("start", "a"), edge("a", "b"), edge("b", "a"))), Map.of()));
+        assertEquals(new IntentCompiler.Invalid("UNKNOWN_NODE_TYPE", "a.type"), compiler.compile(intent(
+                List.of(node("start", "trigger.manual", Map.of()), node("a", "agent.task", Map.of())),
+                List.of(edge("start", "a"))), Map.of()));
+    }
+
+    @Test
     void aScheduleWithoutAManualTriggerAsksForItsTimezoneAndCompilesOnceGiven() {
         Map<String, Object> schedule = intent(
                 List.of(node("start", "trigger.schedule", Map.of("cron", "0 0 9 * * *")), node("a", "http.request", GET)),
