@@ -70,6 +70,9 @@ describe('GENERATE_SYSTEM', () => {
     '{{workflow.name}}',
     '"name":string,"config":object',
     'readable step title',
+    '"right":0, never "right":"0"',
+    'no "format", no shorthand',
+    'ocr.extract reads exactly one source',
   ])('documents %s', (fragment) => {
     expect(GENERATE_SYSTEM).toContain(fragment);
   });

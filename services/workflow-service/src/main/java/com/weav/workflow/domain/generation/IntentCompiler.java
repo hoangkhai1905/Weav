@@ -154,6 +154,9 @@ public final class IntentCompiler {
                 String type = typeById.get(issue.nodeId());
                 String field = issue.field() != null && issue.field().startsWith("config.")
                         ? issue.field().substring("config.".length()) : null;
+                if (allowBlanks && "OCR_SOURCE_REQUIRED".equals(issue.code())) {
+                    continue; // the user picks the file in the builder; publishing still requires one source
+                }
                 if (!"REQUIRED_FIELD_MISSING".equals(issue.code()) || type == null || field == null) {
                     return invalid(issue);
                 }

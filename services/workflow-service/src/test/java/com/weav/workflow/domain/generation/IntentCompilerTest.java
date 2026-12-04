@@ -120,6 +120,22 @@ class IntentCompilerTest {
     }
 
     @Test
+    void allowBlanksLeavesTheOcrSourceForTheBuilderButPublishStillNeedsIt() {
+        Map<String, Object> ocr = intent(
+                List.of(node("start", "trigger.manual", Map.of()), node("read", "ocr.extract", Map.of()),
+                        node("sum", "ai.summarize", Map.of("inputText", "{{nodes.read.output.text}}"))),
+                List.of(edge("start", "read"), edge("read", "sum")));
+        assertEquals(new IntentCompiler.Invalid("OCR_SOURCE_REQUIRED", "read.config"),
+                compiler.compile(ocr, Map.of(), Map.of(), false));
+        IntentCompiler.Ready ready = assertInstanceOf(IntentCompiler.Ready.class,
+                compiler.compile(ocr, Map.of(), Map.of(), true));
+        DefinitionValidator validator = new DefinitionValidator();
+        assertEquals(List.of(), validator.validateDraft(ready.definition()));
+        assertEquals(true, validator.validatePublish(ready.definition()).stream()
+                .anyMatch(issue -> "OCR_SOURCE_REQUIRED".equals(issue.code())));
+    }
+
+    @Test
     void allowBlanksStillRejectsGraphProblemsAndNonAskableFields() {
         Map<String, Object> cycle = intent(
                 List.of(node("start", "trigger.manual", Map.of()), node("a", "http.request", GET), node("b", "http.request", GET)),
