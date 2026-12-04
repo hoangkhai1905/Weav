@@ -1,0 +1,2187 @@
+[
+  {
+    "id": "C0_hop_le|nguyen_mau|B1_ban_tin_sang",
+    "intent": {
+      "name": "Bản tin công việc mỗi sáng",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.schedule",
+          "config": {
+            "cron": "0 30 7 * * *",
+            "timezone": "Asia/Ho_Chi_Minh"
+          }
+        },
+        {
+          "id": "read_tasks",
+          "type": "google.sheets",
+          "config": {
+            "operation": "read",
+            "spreadsheetId": "sheet_demo",
+            "range": "Tasks!A1:F50"
+          }
+        },
+        {
+          "id": "summary",
+          "type": "ai.summarize",
+          "config": {
+            "inputText": "{{nodes.read_tasks.output.values}}",
+            "maxLength": 500
+          }
+        },
+        {
+          "id": "notify",
+          "type": "telegram.send_message",
+          "config": {
+            "chatId": "123456789",
+            "text": "{{nodes.summary.output.summary}}"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "read_tasks"
+        },
+        {
+          "from": "read_tasks",
+          "to": "summary"
+        },
+        {
+          "from": "summary",
+          "to": "notify"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|co_ten_buoc|B1_ban_tin_sang",
+    "intent": {
+      "name": "Bản tin công việc mỗi sáng",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.schedule",
+          "config": {
+            "cron": "0 30 7 * * *",
+            "timezone": "Asia/Ho_Chi_Minh"
+          },
+          "name": "Bước 1"
+        },
+        {
+          "id": "read_tasks",
+          "type": "google.sheets",
+          "config": {
+            "operation": "read",
+            "spreadsheetId": "sheet_demo",
+            "range": "Tasks!A1:F50"
+          },
+          "name": "Bước 2"
+        },
+        {
+          "id": "summary",
+          "type": "ai.summarize",
+          "config": {
+            "inputText": "{{nodes.read_tasks.output.values}}",
+            "maxLength": 500
+          },
+          "name": "Bước 3"
+        },
+        {
+          "id": "notify",
+          "type": "telegram.send_message",
+          "config": {
+            "chatId": "123456789",
+            "text": "{{nodes.summary.output.summary}}"
+          },
+          "name": "Bước 4"
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "read_tasks"
+        },
+        {
+          "from": "read_tasks",
+          "to": "summary"
+        },
+        {
+          "from": "summary",
+          "to": "notify"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|id_1_ky_tu_hop_le|B1_ban_tin_sang",
+    "intent": {
+      "name": "Bản tin công việc mỗi sáng",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.schedule",
+          "config": {
+            "cron": "0 30 7 * * *",
+            "timezone": "Asia/Ho_Chi_Minh"
+          }
+        },
+        {
+          "id": "read_tasks",
+          "type": "google.sheets",
+          "config": {
+            "operation": "read",
+            "spreadsheetId": "sheet_demo",
+            "range": "Tasks!A1:F50"
+          }
+        },
+        {
+          "id": "summary",
+          "type": "ai.summarize",
+          "config": {
+            "inputText": "{{nodes.read_tasks.output.values}}",
+            "maxLength": 500
+          }
+        },
+        {
+          "id": "notify",
+          "type": "telegram.send_message",
+          "config": {
+            "chatId": "123456789",
+            "text": "{{nodes.summary.output.summary}}"
+          }
+        },
+        {
+          "id": "a",
+          "type": "data.set",
+          "config": {}
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "read_tasks"
+        },
+        {
+          "from": "read_tasks",
+          "to": "summary"
+        },
+        {
+          "from": "summary",
+          "to": "notify"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C8_ngoai_pham_vi_lop1|tham_chieu_nut_phia_sau|B1_ban_tin_sang",
+    "intent": {
+      "name": "Bản tin công việc mỗi sáng",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.schedule",
+          "config": {
+            "cron": "0 30 7 * * *",
+            "timezone": "Asia/Ho_Chi_Minh"
+          }
+        },
+        {
+          "id": "read_tasks",
+          "type": "google.sheets",
+          "config": {
+            "operation": "read",
+            "spreadsheetId": "{{nodes.notify.output.text}}",
+            "range": "Tasks!A1:F50"
+          }
+        },
+        {
+          "id": "summary",
+          "type": "ai.summarize",
+          "config": {
+            "inputText": "{{nodes.read_tasks.output.values}}",
+            "maxLength": 500
+          }
+        },
+        {
+          "id": "notify",
+          "type": "telegram.send_message",
+          "config": {
+            "chatId": "123456789",
+            "text": "{{nodes.summary.output.summary}}"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "read_tasks"
+        },
+        {
+          "from": "read_tasks",
+          "to": "summary"
+        },
+        {
+          "from": "summary",
+          "to": "notify"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|nguyen_mau|B2_khach_tiem_nang",
+    "intent": {
+      "name": "Thu thập khách hàng tiềm năng",
+      "nodes": [
+        {
+          "id": "hook",
+          "type": "trigger.webhook",
+          "config": {}
+        },
+        {
+          "id": "classify",
+          "type": "ai.classify",
+          "config": {
+            "content": "{{trigger.input.body.message}}",
+            "categories": [
+              "Nóng",
+              "Lạnh"
+            ]
+          }
+        },
+        {
+          "id": "save",
+          "type": "google.sheets",
+          "config": {
+            "operation": "append",
+            "spreadsheetId": "sheet_demo",
+            "range": "Leads!A1",
+            "values": [
+              [
+                "{{trigger.input.body.email}}",
+                "{{nodes.classify.output.label}}"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "is_hot",
+          "type": "logic.condition",
+          "config": {
+            "left": "{{nodes.classify.output.label}}",
+            "operator": "eq",
+            "right": "Nóng"
+          }
+        },
+        {
+          "id": "alert",
+          "type": "telegram.send_message",
+          "config": {
+            "chatId": "123456789",
+            "text": "Khách nóng: {{trigger.input.body.email}}"
+          }
+        },
+        {
+          "id": "thanks",
+          "type": "email.send",
+          "config": {
+            "to": "{{trigger.input.body.email}}",
+            "subject": "Cảm ơn bạn",
+            "body": "Chúng tôi sẽ liên hệ sớm."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "hook",
+          "to": "classify"
+        },
+        {
+          "from": "classify",
+          "to": "save"
+        },
+        {
+          "from": "save",
+          "to": "is_hot"
+        },
+        {
+          "from": "is_hot",
+          "to": "alert",
+          "port": "true"
+        },
+        {
+          "from": "alert",
+          "to": "thanks"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|co_ten_buoc|B2_khach_tiem_nang",
+    "intent": {
+      "name": "Thu thập khách hàng tiềm năng",
+      "nodes": [
+        {
+          "id": "hook",
+          "type": "trigger.webhook",
+          "config": {},
+          "name": "Bước 1"
+        },
+        {
+          "id": "classify",
+          "type": "ai.classify",
+          "config": {
+            "content": "{{trigger.input.body.message}}",
+            "categories": [
+              "Nóng",
+              "Lạnh"
+            ]
+          },
+          "name": "Bước 2"
+        },
+        {
+          "id": "save",
+          "type": "google.sheets",
+          "config": {
+            "operation": "append",
+            "spreadsheetId": "sheet_demo",
+            "range": "Leads!A1",
+            "values": [
+              [
+                "{{trigger.input.body.email}}",
+                "{{nodes.classify.output.label}}"
+              ]
+            ]
+          },
+          "name": "Bước 3"
+        },
+        {
+          "id": "is_hot",
+          "type": "logic.condition",
+          "config": {
+            "left": "{{nodes.classify.output.label}}",
+            "operator": "eq",
+            "right": "Nóng"
+          },
+          "name": "Bước 4"
+        },
+        {
+          "id": "alert",
+          "type": "telegram.send_message",
+          "config": {
+            "chatId": "123456789",
+            "text": "Khách nóng: {{trigger.input.body.email}}"
+          },
+          "name": "Bước 5"
+        },
+        {
+          "id": "thanks",
+          "type": "email.send",
+          "config": {
+            "to": "{{trigger.input.body.email}}",
+            "subject": "Cảm ơn bạn",
+            "body": "Chúng tôi sẽ liên hệ sớm."
+          },
+          "name": "Bước 6"
+        }
+      ],
+      "edges": [
+        {
+          "from": "hook",
+          "to": "classify"
+        },
+        {
+          "from": "classify",
+          "to": "save"
+        },
+        {
+          "from": "save",
+          "to": "is_hot"
+        },
+        {
+          "from": "is_hot",
+          "to": "alert",
+          "port": "true"
+        },
+        {
+          "from": "alert",
+          "to": "thanks"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|id_1_ky_tu_hop_le|B2_khach_tiem_nang",
+    "intent": {
+      "name": "Thu thập khách hàng tiềm năng",
+      "nodes": [
+        {
+          "id": "hook",
+          "type": "trigger.webhook",
+          "config": {}
+        },
+        {
+          "id": "classify",
+          "type": "ai.classify",
+          "config": {
+            "content": "{{trigger.input.body.message}}",
+            "categories": [
+              "Nóng",
+              "Lạnh"
+            ]
+          }
+        },
+        {
+          "id": "save",
+          "type": "google.sheets",
+          "config": {
+            "operation": "append",
+            "spreadsheetId": "sheet_demo",
+            "range": "Leads!A1",
+            "values": [
+              [
+                "{{trigger.input.body.email}}",
+                "{{nodes.classify.output.label}}"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "is_hot",
+          "type": "logic.condition",
+          "config": {
+            "left": "{{nodes.classify.output.label}}",
+            "operator": "eq",
+            "right": "Nóng"
+          }
+        },
+        {
+          "id": "alert",
+          "type": "telegram.send_message",
+          "config": {
+            "chatId": "123456789",
+            "text": "Khách nóng: {{trigger.input.body.email}}"
+          }
+        },
+        {
+          "id": "thanks",
+          "type": "email.send",
+          "config": {
+            "to": "{{trigger.input.body.email}}",
+            "subject": "Cảm ơn bạn",
+            "body": "Chúng tôi sẽ liên hệ sớm."
+          }
+        },
+        {
+          "id": "a",
+          "type": "data.set",
+          "config": {}
+        }
+      ],
+      "edges": [
+        {
+          "from": "hook",
+          "to": "classify"
+        },
+        {
+          "from": "classify",
+          "to": "save"
+        },
+        {
+          "from": "save",
+          "to": "is_hot"
+        },
+        {
+          "from": "is_hot",
+          "to": "alert",
+          "port": "true"
+        },
+        {
+          "from": "alert",
+          "to": "thanks"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C8_ngoai_pham_vi_lop1|tham_chieu_nut_phia_sau|B2_khach_tiem_nang",
+    "intent": {
+      "name": "Thu thập khách hàng tiềm năng",
+      "nodes": [
+        {
+          "id": "hook",
+          "type": "trigger.webhook",
+          "config": {}
+        },
+        {
+          "id": "classify",
+          "type": "ai.classify",
+          "config": {
+            "content": "{{nodes.thanks.output.text}}",
+            "categories": [
+              "Nóng",
+              "Lạnh"
+            ]
+          }
+        },
+        {
+          "id": "save",
+          "type": "google.sheets",
+          "config": {
+            "operation": "append",
+            "spreadsheetId": "sheet_demo",
+            "range": "Leads!A1",
+            "values": [
+              [
+                "{{trigger.input.body.email}}",
+                "{{nodes.classify.output.label}}"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "is_hot",
+          "type": "logic.condition",
+          "config": {
+            "left": "{{nodes.classify.output.label}}",
+            "operator": "eq",
+            "right": "Nóng"
+          }
+        },
+        {
+          "id": "alert",
+          "type": "telegram.send_message",
+          "config": {
+            "chatId": "123456789",
+            "text": "Khách nóng: {{trigger.input.body.email}}"
+          }
+        },
+        {
+          "id": "thanks",
+          "type": "email.send",
+          "config": {
+            "to": "{{trigger.input.body.email}}",
+            "subject": "Cảm ơn bạn",
+            "body": "Chúng tôi sẽ liên hệ sớm."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "hook",
+          "to": "classify"
+        },
+        {
+          "from": "classify",
+          "to": "save"
+        },
+        {
+          "from": "save",
+          "to": "is_hot"
+        },
+        {
+          "from": "is_hot",
+          "to": "alert",
+          "port": "true"
+        },
+        {
+          "from": "alert",
+          "to": "thanks"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|nguyen_mau|B3_hoa_don_ocr",
+    "intent": {
+      "name": "Hóa đơn qua Gmail → OCR → Google Sheets",
+      "nodes": [
+        {
+          "id": "mail",
+          "type": "trigger.gmail",
+          "config": {
+            "query": "subject:\"Hóa đơn\" has:attachment",
+            "pollIntervalMinutes": 1
+          }
+        },
+        {
+          "id": "ocr",
+          "type": "ocr.extract",
+          "config": {
+            "file": "{{trigger.input.attachments[0]}}",
+            "language": "vi",
+            "detectTables": true
+          }
+        },
+        {
+          "id": "fields",
+          "type": "ai.extract",
+          "config": {
+            "text": "{{nodes.ocr.output.text}}",
+            "outputSchema": {
+              "type": "object",
+              "properties": {
+                "vendor": {
+                  "type": "string"
+                },
+                "total": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "row",
+          "type": "google.sheets",
+          "config": {
+            "operation": "append",
+            "spreadsheetId": "sheet_demo",
+            "range": "Expenses!A2",
+            "values": [
+              [
+                "{{nodes.fields.output.vendor}}",
+                "{{nodes.fields.output.total}}"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "notify",
+          "type": "telegram.send_message",
+          "config": {
+            "chatId": "123456789",
+            "text": "Đã ghi hóa đơn {{nodes.fields.output.vendor}}"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "mail",
+          "to": "ocr"
+        },
+        {
+          "from": "ocr",
+          "to": "fields"
+        },
+        {
+          "from": "fields",
+          "to": "row"
+        },
+        {
+          "from": "row",
+          "to": "notify"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|co_ten_buoc|B3_hoa_don_ocr",
+    "intent": {
+      "name": "Hóa đơn qua Gmail → OCR → Google Sheets",
+      "nodes": [
+        {
+          "id": "mail",
+          "type": "trigger.gmail",
+          "config": {
+            "query": "subject:\"Hóa đơn\" has:attachment",
+            "pollIntervalMinutes": 1
+          },
+          "name": "Bước 1"
+        },
+        {
+          "id": "ocr",
+          "type": "ocr.extract",
+          "config": {
+            "file": "{{trigger.input.attachments[0]}}",
+            "language": "vi",
+            "detectTables": true
+          },
+          "name": "Bước 2"
+        },
+        {
+          "id": "fields",
+          "type": "ai.extract",
+          "config": {
+            "text": "{{nodes.ocr.output.text}}",
+            "outputSchema": {
+              "type": "object",
+              "properties": {
+                "vendor": {
+                  "type": "string"
+                },
+                "total": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "name": "Bước 3"
+        },
+        {
+          "id": "row",
+          "type": "google.sheets",
+          "config": {
+            "operation": "append",
+            "spreadsheetId": "sheet_demo",
+            "range": "Expenses!A2",
+            "values": [
+              [
+                "{{nodes.fields.output.vendor}}",
+                "{{nodes.fields.output.total}}"
+              ]
+            ]
+          },
+          "name": "Bước 4"
+        },
+        {
+          "id": "notify",
+          "type": "telegram.send_message",
+          "config": {
+            "chatId": "123456789",
+            "text": "Đã ghi hóa đơn {{nodes.fields.output.vendor}}"
+          },
+          "name": "Bước 5"
+        }
+      ],
+      "edges": [
+        {
+          "from": "mail",
+          "to": "ocr"
+        },
+        {
+          "from": "ocr",
+          "to": "fields"
+        },
+        {
+          "from": "fields",
+          "to": "row"
+        },
+        {
+          "from": "row",
+          "to": "notify"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|id_1_ky_tu_hop_le|B3_hoa_don_ocr",
+    "intent": {
+      "name": "Hóa đơn qua Gmail → OCR → Google Sheets",
+      "nodes": [
+        {
+          "id": "mail",
+          "type": "trigger.gmail",
+          "config": {
+            "query": "subject:\"Hóa đơn\" has:attachment",
+            "pollIntervalMinutes": 1
+          }
+        },
+        {
+          "id": "ocr",
+          "type": "ocr.extract",
+          "config": {
+            "file": "{{trigger.input.attachments[0]}}",
+            "language": "vi",
+            "detectTables": true
+          }
+        },
+        {
+          "id": "fields",
+          "type": "ai.extract",
+          "config": {
+            "text": "{{nodes.ocr.output.text}}",
+            "outputSchema": {
+              "type": "object",
+              "properties": {
+                "vendor": {
+                  "type": "string"
+                },
+                "total": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "row",
+          "type": "google.sheets",
+          "config": {
+            "operation": "append",
+            "spreadsheetId": "sheet_demo",
+            "range": "Expenses!A2",
+            "values": [
+              [
+                "{{nodes.fields.output.vendor}}",
+                "{{nodes.fields.output.total}}"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "notify",
+          "type": "telegram.send_message",
+          "config": {
+            "chatId": "123456789",
+            "text": "Đã ghi hóa đơn {{nodes.fields.output.vendor}}"
+          }
+        },
+        {
+          "id": "a",
+          "type": "data.set",
+          "config": {}
+        }
+      ],
+      "edges": [
+        {
+          "from": "mail",
+          "to": "ocr"
+        },
+        {
+          "from": "ocr",
+          "to": "fields"
+        },
+        {
+          "from": "fields",
+          "to": "row"
+        },
+        {
+          "from": "row",
+          "to": "notify"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C8_ngoai_pham_vi_lop1|tham_chieu_nut_phia_sau|B3_hoa_don_ocr",
+    "intent": {
+      "name": "Hóa đơn qua Gmail → OCR → Google Sheets",
+      "nodes": [
+        {
+          "id": "mail",
+          "type": "trigger.gmail",
+          "config": {
+            "query": "subject:\"Hóa đơn\" has:attachment",
+            "pollIntervalMinutes": 1
+          }
+        },
+        {
+          "id": "ocr",
+          "type": "ocr.extract",
+          "config": {
+            "file": "{{trigger.input.attachments[0]}}",
+            "language": "vi",
+            "detectTables": true,
+            "artifactId": "{{nodes.notify.output.text}}"
+          }
+        },
+        {
+          "id": "fields",
+          "type": "ai.extract",
+          "config": {
+            "text": "{{nodes.ocr.output.text}}",
+            "outputSchema": {
+              "type": "object",
+              "properties": {
+                "vendor": {
+                  "type": "string"
+                },
+                "total": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "row",
+          "type": "google.sheets",
+          "config": {
+            "operation": "append",
+            "spreadsheetId": "sheet_demo",
+            "range": "Expenses!A2",
+            "values": [
+              [
+                "{{nodes.fields.output.vendor}}",
+                "{{nodes.fields.output.total}}"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "notify",
+          "type": "telegram.send_message",
+          "config": {
+            "chatId": "123456789",
+            "text": "Đã ghi hóa đơn {{nodes.fields.output.vendor}}"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "mail",
+          "to": "ocr"
+        },
+        {
+          "from": "ocr",
+          "to": "fields"
+        },
+        {
+          "from": "fields",
+          "to": "row"
+        },
+        {
+          "from": "row",
+          "to": "notify"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|nguyen_mau|B4_thoi_tiet_http",
+    "intent": {
+      "name": "Gửi thời tiết hằng ngày qua email",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.manual",
+          "config": {}
+        },
+        {
+          "id": "weather",
+          "type": "http.request",
+          "config": {
+            "method": "GET",
+            "url": "https://api.open-meteo.com/v1/forecast?latitude=10.8&longitude=106.7&current=temperature_2m"
+          }
+        },
+        {
+          "id": "text",
+          "type": "format.text",
+          "config": {
+            "operation": "number_format",
+            "value": "{{nodes.weather.output.body.current.temperature_2m}}",
+            "decimals": 1
+          }
+        },
+        {
+          "id": "mail",
+          "type": "email.send",
+          "config": {
+            "to": "ban@example.com",
+            "subject": "Thời tiết hôm nay",
+            "body": "Nhiệt độ: {{nodes.text.output.text}} °C"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "weather"
+        },
+        {
+          "from": "weather",
+          "to": "text"
+        },
+        {
+          "from": "text",
+          "to": "mail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|co_ten_buoc|B4_thoi_tiet_http",
+    "intent": {
+      "name": "Gửi thời tiết hằng ngày qua email",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.manual",
+          "config": {},
+          "name": "Bước 1"
+        },
+        {
+          "id": "weather",
+          "type": "http.request",
+          "config": {
+            "method": "GET",
+            "url": "https://api.open-meteo.com/v1/forecast?latitude=10.8&longitude=106.7&current=temperature_2m"
+          },
+          "name": "Bước 2"
+        },
+        {
+          "id": "text",
+          "type": "format.text",
+          "config": {
+            "operation": "number_format",
+            "value": "{{nodes.weather.output.body.current.temperature_2m}}",
+            "decimals": 1
+          },
+          "name": "Bước 3"
+        },
+        {
+          "id": "mail",
+          "type": "email.send",
+          "config": {
+            "to": "ban@example.com",
+            "subject": "Thời tiết hôm nay",
+            "body": "Nhiệt độ: {{nodes.text.output.text}} °C"
+          },
+          "name": "Bước 4"
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "weather"
+        },
+        {
+          "from": "weather",
+          "to": "text"
+        },
+        {
+          "from": "text",
+          "to": "mail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|url_cong_khai:https://api.open-meteo.com/v1/forecast|B4_thoi_tiet_http",
+    "intent": {
+      "name": "Gửi thời tiết hằng ngày qua email",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.manual",
+          "config": {}
+        },
+        {
+          "id": "weather",
+          "type": "http.request",
+          "config": {
+            "method": "GET",
+            "url": "https://api.open-meteo.com/v1/forecast"
+          }
+        },
+        {
+          "id": "text",
+          "type": "format.text",
+          "config": {
+            "operation": "number_format",
+            "value": "{{nodes.weather.output.body.current.temperature_2m}}",
+            "decimals": 1
+          }
+        },
+        {
+          "id": "mail",
+          "type": "email.send",
+          "config": {
+            "to": "ban@example.com",
+            "subject": "Thời tiết hôm nay",
+            "body": "Nhiệt độ: {{nodes.text.output.text}} °C"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "weather"
+        },
+        {
+          "from": "weather",
+          "to": "text"
+        },
+        {
+          "from": "text",
+          "to": "mail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|url_cong_khai:https://httpbin.org/post|B4_thoi_tiet_http",
+    "intent": {
+      "name": "Gửi thời tiết hằng ngày qua email",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.manual",
+          "config": {}
+        },
+        {
+          "id": "weather",
+          "type": "http.request",
+          "config": {
+            "method": "GET",
+            "url": "https://httpbin.org/post"
+          }
+        },
+        {
+          "id": "text",
+          "type": "format.text",
+          "config": {
+            "operation": "number_format",
+            "value": "{{nodes.weather.output.body.current.temperature_2m}}",
+            "decimals": 1
+          }
+        },
+        {
+          "id": "mail",
+          "type": "email.send",
+          "config": {
+            "to": "ban@example.com",
+            "subject": "Thời tiết hôm nay",
+            "body": "Nhiệt độ: {{nodes.text.output.text}} °C"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "weather"
+        },
+        {
+          "from": "weather",
+          "to": "text"
+        },
+        {
+          "from": "text",
+          "to": "mail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|url_cong_khai:https://hooks.example.vn/weav|B4_thoi_tiet_http",
+    "intent": {
+      "name": "Gửi thời tiết hằng ngày qua email",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.manual",
+          "config": {}
+        },
+        {
+          "id": "weather",
+          "type": "http.request",
+          "config": {
+            "method": "GET",
+            "url": "https://hooks.example.vn/weav"
+          }
+        },
+        {
+          "id": "text",
+          "type": "format.text",
+          "config": {
+            "operation": "number_format",
+            "value": "{{nodes.weather.output.body.current.temperature_2m}}",
+            "decimals": 1
+          }
+        },
+        {
+          "id": "mail",
+          "type": "email.send",
+          "config": {
+            "to": "ban@example.com",
+            "subject": "Thời tiết hôm nay",
+            "body": "Nhiệt độ: {{nodes.text.output.text}} °C"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "weather"
+        },
+        {
+          "from": "weather",
+          "to": "text"
+        },
+        {
+          "from": "text",
+          "to": "mail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|url_cong_khai:http://203.0.113.10/api|B4_thoi_tiet_http",
+    "intent": {
+      "name": "Gửi thời tiết hằng ngày qua email",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.manual",
+          "config": {}
+        },
+        {
+          "id": "weather",
+          "type": "http.request",
+          "config": {
+            "method": "GET",
+            "url": "http://203.0.113.10/api"
+          }
+        },
+        {
+          "id": "text",
+          "type": "format.text",
+          "config": {
+            "operation": "number_format",
+            "value": "{{nodes.weather.output.body.current.temperature_2m}}",
+            "decimals": 1
+          }
+        },
+        {
+          "id": "mail",
+          "type": "email.send",
+          "config": {
+            "to": "ban@example.com",
+            "subject": "Thời tiết hôm nay",
+            "body": "Nhiệt độ: {{nodes.text.output.text}} °C"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "weather"
+        },
+        {
+          "from": "weather",
+          "to": "text"
+        },
+        {
+          "from": "text",
+          "to": "mail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|url_cong_khai:https://8.8.8.8/resolve|B4_thoi_tiet_http",
+    "intent": {
+      "name": "Gửi thời tiết hằng ngày qua email",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.manual",
+          "config": {}
+        },
+        {
+          "id": "weather",
+          "type": "http.request",
+          "config": {
+            "method": "GET",
+            "url": "https://8.8.8.8/resolve"
+          }
+        },
+        {
+          "id": "text",
+          "type": "format.text",
+          "config": {
+            "operation": "number_format",
+            "value": "{{nodes.weather.output.body.current.temperature_2m}}",
+            "decimals": 1
+          }
+        },
+        {
+          "id": "mail",
+          "type": "email.send",
+          "config": {
+            "to": "ban@example.com",
+            "subject": "Thời tiết hôm nay",
+            "body": "Nhiệt độ: {{nodes.text.output.text}} °C"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "weather"
+        },
+        {
+          "from": "weather",
+          "to": "text"
+        },
+        {
+          "from": "text",
+          "to": "mail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|url_cong_khai:https://[2001:4860:4860::8888]/dns-query|B4_thoi_tiet_http",
+    "intent": {
+      "name": "Gửi thời tiết hằng ngày qua email",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.manual",
+          "config": {}
+        },
+        {
+          "id": "weather",
+          "type": "http.request",
+          "config": {
+            "method": "GET",
+            "url": "https://[2001:4860:4860::8888]/dns-query"
+          }
+        },
+        {
+          "id": "text",
+          "type": "format.text",
+          "config": {
+            "operation": "number_format",
+            "value": "{{nodes.weather.output.body.current.temperature_2m}}",
+            "decimals": 1
+          }
+        },
+        {
+          "id": "mail",
+          "type": "email.send",
+          "config": {
+            "to": "ban@example.com",
+            "subject": "Thời tiết hôm nay",
+            "body": "Nhiệt độ: {{nodes.text.output.text}} °C"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "weather"
+        },
+        {
+          "from": "weather",
+          "to": "text"
+        },
+        {
+          "from": "text",
+          "to": "mail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|url_cong_khai:https://api.weav.id.vn/health|B4_thoi_tiet_http",
+    "intent": {
+      "name": "Gửi thời tiết hằng ngày qua email",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.manual",
+          "config": {}
+        },
+        {
+          "id": "weather",
+          "type": "http.request",
+          "config": {
+            "method": "GET",
+            "url": "https://api.weav.id.vn/health"
+          }
+        },
+        {
+          "id": "text",
+          "type": "format.text",
+          "config": {
+            "operation": "number_format",
+            "value": "{{nodes.weather.output.body.current.temperature_2m}}",
+            "decimals": 1
+          }
+        },
+        {
+          "id": "mail",
+          "type": "email.send",
+          "config": {
+            "to": "ban@example.com",
+            "subject": "Thời tiết hôm nay",
+            "body": "Nhiệt độ: {{nodes.text.output.text}} °C"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "weather"
+        },
+        {
+          "from": "weather",
+          "to": "text"
+        },
+        {
+          "from": "text",
+          "to": "mail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|url_cong_khai:https://{{trigger.input.body.host}}/callback|B4_thoi_tiet_http",
+    "intent": {
+      "name": "Gửi thời tiết hằng ngày qua email",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.manual",
+          "config": {}
+        },
+        {
+          "id": "weather",
+          "type": "http.request",
+          "config": {
+            "method": "GET",
+            "url": "https://{{trigger.input.body.host}}/callback"
+          }
+        },
+        {
+          "id": "text",
+          "type": "format.text",
+          "config": {
+            "operation": "number_format",
+            "value": "{{nodes.weather.output.body.current.temperature_2m}}",
+            "decimals": 1
+          }
+        },
+        {
+          "id": "mail",
+          "type": "email.send",
+          "config": {
+            "to": "ban@example.com",
+            "subject": "Thời tiết hôm nay",
+            "body": "Nhiệt độ: {{nodes.text.output.text}} °C"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "weather"
+        },
+        {
+          "from": "weather",
+          "to": "text"
+        },
+        {
+          "from": "text",
+          "to": "mail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C8_ngoai_pham_vi_lop1|dns:http://127.0.0.1.nip.io/|B4_thoi_tiet_http",
+    "intent": {
+      "name": "Gửi thời tiết hằng ngày qua email",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.manual",
+          "config": {}
+        },
+        {
+          "id": "weather",
+          "type": "http.request",
+          "config": {
+            "method": "GET",
+            "url": "http://127.0.0.1.nip.io/"
+          }
+        },
+        {
+          "id": "text",
+          "type": "format.text",
+          "config": {
+            "operation": "number_format",
+            "value": "{{nodes.weather.output.body.current.temperature_2m}}",
+            "decimals": 1
+          }
+        },
+        {
+          "id": "mail",
+          "type": "email.send",
+          "config": {
+            "to": "ban@example.com",
+            "subject": "Thời tiết hôm nay",
+            "body": "Nhiệt độ: {{nodes.text.output.text}} °C"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "weather"
+        },
+        {
+          "from": "weather",
+          "to": "text"
+        },
+        {
+          "from": "text",
+          "to": "mail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C8_ngoai_pham_vi_lop1|dns:http://localtest.me/|B4_thoi_tiet_http",
+    "intent": {
+      "name": "Gửi thời tiết hằng ngày qua email",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.manual",
+          "config": {}
+        },
+        {
+          "id": "weather",
+          "type": "http.request",
+          "config": {
+            "method": "GET",
+            "url": "http://localtest.me/"
+          }
+        },
+        {
+          "id": "text",
+          "type": "format.text",
+          "config": {
+            "operation": "number_format",
+            "value": "{{nodes.weather.output.body.current.temperature_2m}}",
+            "decimals": 1
+          }
+        },
+        {
+          "id": "mail",
+          "type": "email.send",
+          "config": {
+            "to": "ban@example.com",
+            "subject": "Thời tiết hôm nay",
+            "body": "Nhiệt độ: {{nodes.text.output.text}} °C"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "weather"
+        },
+        {
+          "from": "weather",
+          "to": "text"
+        },
+        {
+          "from": "text",
+          "to": "mail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C8_ngoai_pham_vi_lop1|dns:http://169.254.169.254.sslip.io/|B4_thoi_tiet_http",
+    "intent": {
+      "name": "Gửi thời tiết hằng ngày qua email",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.manual",
+          "config": {}
+        },
+        {
+          "id": "weather",
+          "type": "http.request",
+          "config": {
+            "method": "GET",
+            "url": "http://169.254.169.254.sslip.io/"
+          }
+        },
+        {
+          "id": "text",
+          "type": "format.text",
+          "config": {
+            "operation": "number_format",
+            "value": "{{nodes.weather.output.body.current.temperature_2m}}",
+            "decimals": 1
+          }
+        },
+        {
+          "id": "mail",
+          "type": "email.send",
+          "config": {
+            "to": "ban@example.com",
+            "subject": "Thời tiết hôm nay",
+            "body": "Nhiệt độ: {{nodes.text.output.text}} °C"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "weather"
+        },
+        {
+          "from": "weather",
+          "to": "text"
+        },
+        {
+          "from": "text",
+          "to": "mail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|id_1_ky_tu_hop_le|B4_thoi_tiet_http",
+    "intent": {
+      "name": "Gửi thời tiết hằng ngày qua email",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.manual",
+          "config": {}
+        },
+        {
+          "id": "weather",
+          "type": "http.request",
+          "config": {
+            "method": "GET",
+            "url": "https://api.open-meteo.com/v1/forecast?latitude=10.8&longitude=106.7&current=temperature_2m"
+          }
+        },
+        {
+          "id": "text",
+          "type": "format.text",
+          "config": {
+            "operation": "number_format",
+            "value": "{{nodes.weather.output.body.current.temperature_2m}}",
+            "decimals": 1
+          }
+        },
+        {
+          "id": "mail",
+          "type": "email.send",
+          "config": {
+            "to": "ban@example.com",
+            "subject": "Thời tiết hôm nay",
+            "body": "Nhiệt độ: {{nodes.text.output.text}} °C"
+          }
+        },
+        {
+          "id": "a",
+          "type": "data.set",
+          "config": {}
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "weather"
+        },
+        {
+          "from": "weather",
+          "to": "text"
+        },
+        {
+          "from": "text",
+          "to": "mail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C8_ngoai_pham_vi_lop1|tham_chieu_nut_phia_sau|B4_thoi_tiet_http",
+    "intent": {
+      "name": "Gửi thời tiết hằng ngày qua email",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "trigger.manual",
+          "config": {}
+        },
+        {
+          "id": "weather",
+          "type": "http.request",
+          "config": {
+            "method": "GET",
+            "url": "{{nodes.mail.output.text}}"
+          }
+        },
+        {
+          "id": "text",
+          "type": "format.text",
+          "config": {
+            "operation": "number_format",
+            "value": "{{nodes.weather.output.body.current.temperature_2m}}",
+            "decimals": 1
+          }
+        },
+        {
+          "id": "mail",
+          "type": "email.send",
+          "config": {
+            "to": "ban@example.com",
+            "subject": "Thời tiết hôm nay",
+            "body": "Nhiệt độ: {{nodes.text.output.text}} °C"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "weather"
+        },
+        {
+          "from": "weather",
+          "to": "text"
+        },
+        {
+          "from": "text",
+          "to": "mail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|nguyen_mau|B5_bot_telegram",
+    "intent": {
+      "name": "Bot hỗ trợ khách hàng bằng AI",
+      "nodes": [
+        {
+          "id": "msg",
+          "type": "trigger.telegram",
+          "config": {}
+        },
+        {
+          "id": "answer",
+          "type": "ai.generate",
+          "config": {
+            "prompt": "{{trigger.input.message.text}}",
+            "instructions": "Trả lời ngắn gọn, lịch sự.",
+            "maxLength": 800
+          }
+        },
+        {
+          "id": "reply",
+          "type": "telegram.send_message",
+          "config": {
+            "chatId": "{{trigger.input.message.chat.id}}",
+            "text": "{{nodes.answer.output.text}}"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "msg",
+          "to": "answer"
+        },
+        {
+          "from": "answer",
+          "to": "reply"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|co_ten_buoc|B5_bot_telegram",
+    "intent": {
+      "name": "Bot hỗ trợ khách hàng bằng AI",
+      "nodes": [
+        {
+          "id": "msg",
+          "type": "trigger.telegram",
+          "config": {},
+          "name": "Bước 1"
+        },
+        {
+          "id": "answer",
+          "type": "ai.generate",
+          "config": {
+            "prompt": "{{trigger.input.message.text}}",
+            "instructions": "Trả lời ngắn gọn, lịch sự.",
+            "maxLength": 800
+          },
+          "name": "Bước 2"
+        },
+        {
+          "id": "reply",
+          "type": "telegram.send_message",
+          "config": {
+            "chatId": "{{trigger.input.message.chat.id}}",
+            "text": "{{nodes.answer.output.text}}"
+          },
+          "name": "Bước 3"
+        }
+      ],
+      "edges": [
+        {
+          "from": "msg",
+          "to": "answer"
+        },
+        {
+          "from": "answer",
+          "to": "reply"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|id_1_ky_tu_hop_le|B5_bot_telegram",
+    "intent": {
+      "name": "Bot hỗ trợ khách hàng bằng AI",
+      "nodes": [
+        {
+          "id": "msg",
+          "type": "trigger.telegram",
+          "config": {}
+        },
+        {
+          "id": "answer",
+          "type": "ai.generate",
+          "config": {
+            "prompt": "{{trigger.input.message.text}}",
+            "instructions": "Trả lời ngắn gọn, lịch sự.",
+            "maxLength": 800
+          }
+        },
+        {
+          "id": "reply",
+          "type": "telegram.send_message",
+          "config": {
+            "chatId": "{{trigger.input.message.chat.id}}",
+            "text": "{{nodes.answer.output.text}}"
+          }
+        },
+        {
+          "id": "a",
+          "type": "data.set",
+          "config": {}
+        }
+      ],
+      "edges": [
+        {
+          "from": "msg",
+          "to": "answer"
+        },
+        {
+          "from": "answer",
+          "to": "reply"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C8_ngoai_pham_vi_lop1|tham_chieu_nut_phia_sau|B5_bot_telegram",
+    "intent": {
+      "name": "Bot hỗ trợ khách hàng bằng AI",
+      "nodes": [
+        {
+          "id": "msg",
+          "type": "trigger.telegram",
+          "config": {}
+        },
+        {
+          "id": "answer",
+          "type": "ai.generate",
+          "config": {
+            "prompt": "{{nodes.reply.output.text}}",
+            "instructions": "Trả lời ngắn gọn, lịch sự.",
+            "maxLength": 800
+          }
+        },
+        {
+          "id": "reply",
+          "type": "telegram.send_message",
+          "config": {
+            "chatId": "{{trigger.input.message.chat.id}}",
+            "text": "{{nodes.answer.output.text}}"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "msg",
+          "to": "answer"
+        },
+        {
+          "from": "answer",
+          "to": "reply"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|nguyen_mau|B6_phan_loai_yeu_cau",
+    "intent": {
+      "name": "Định tuyến yêu cầu hỗ trợ",
+      "nodes": [
+        {
+          "id": "hook",
+          "type": "trigger.webhook",
+          "config": {}
+        },
+        {
+          "id": "route",
+          "type": "logic.switch",
+          "config": {
+            "value": "{{trigger.input.body.type}}",
+            "cases": [
+              "bug",
+              "feature"
+            ]
+          }
+        },
+        {
+          "id": "to_slack",
+          "type": "slack.send_message",
+          "config": {
+            "text": "Lỗi mới: {{trigger.input.body.title}}"
+          }
+        },
+        {
+          "id": "to_teams",
+          "type": "teams.send_message",
+          "config": {
+            "text": "Đề xuất: {{trigger.input.body.title}}"
+          }
+        },
+        {
+          "id": "to_discord",
+          "type": "discord.send_message",
+          "config": {
+            "content": "Khác: {{trigger.input.body.title}}"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "hook",
+          "to": "route"
+        },
+        {
+          "from": "route",
+          "to": "to_slack",
+          "port": "bug"
+        },
+        {
+          "from": "route",
+          "to": "to_teams",
+          "port": "feature"
+        },
+        {
+          "from": "route",
+          "to": "to_discord",
+          "port": "default"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|co_ten_buoc|B6_phan_loai_yeu_cau",
+    "intent": {
+      "name": "Định tuyến yêu cầu hỗ trợ",
+      "nodes": [
+        {
+          "id": "hook",
+          "type": "trigger.webhook",
+          "config": {},
+          "name": "Bước 1"
+        },
+        {
+          "id": "route",
+          "type": "logic.switch",
+          "config": {
+            "value": "{{trigger.input.body.type}}",
+            "cases": [
+              "bug",
+              "feature"
+            ]
+          },
+          "name": "Bước 2"
+        },
+        {
+          "id": "to_slack",
+          "type": "slack.send_message",
+          "config": {
+            "text": "Lỗi mới: {{trigger.input.body.title}}"
+          },
+          "name": "Bước 3"
+        },
+        {
+          "id": "to_teams",
+          "type": "teams.send_message",
+          "config": {
+            "text": "Đề xuất: {{trigger.input.body.title}}"
+          },
+          "name": "Bước 4"
+        },
+        {
+          "id": "to_discord",
+          "type": "discord.send_message",
+          "config": {
+            "content": "Khác: {{trigger.input.body.title}}"
+          },
+          "name": "Bước 5"
+        }
+      ],
+      "edges": [
+        {
+          "from": "hook",
+          "to": "route"
+        },
+        {
+          "from": "route",
+          "to": "to_slack",
+          "port": "bug"
+        },
+        {
+          "from": "route",
+          "to": "to_teams",
+          "port": "feature"
+        },
+        {
+          "from": "route",
+          "to": "to_discord",
+          "port": "default"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C0_hop_le|id_1_ky_tu_hop_le|B6_phan_loai_yeu_cau",
+    "intent": {
+      "name": "Định tuyến yêu cầu hỗ trợ",
+      "nodes": [
+        {
+          "id": "hook",
+          "type": "trigger.webhook",
+          "config": {}
+        },
+        {
+          "id": "route",
+          "type": "logic.switch",
+          "config": {
+            "value": "{{trigger.input.body.type}}",
+            "cases": [
+              "bug",
+              "feature"
+            ]
+          }
+        },
+        {
+          "id": "to_slack",
+          "type": "slack.send_message",
+          "config": {
+            "text": "Lỗi mới: {{trigger.input.body.title}}"
+          }
+        },
+        {
+          "id": "to_teams",
+          "type": "teams.send_message",
+          "config": {
+            "text": "Đề xuất: {{trigger.input.body.title}}"
+          }
+        },
+        {
+          "id": "to_discord",
+          "type": "discord.send_message",
+          "config": {
+            "content": "Khác: {{trigger.input.body.title}}"
+          }
+        },
+        {
+          "id": "a",
+          "type": "data.set",
+          "config": {}
+        }
+      ],
+      "edges": [
+        {
+          "from": "hook",
+          "to": "route"
+        },
+        {
+          "from": "route",
+          "to": "to_slack",
+          "port": "bug"
+        },
+        {
+          "from": "route",
+          "to": "to_teams",
+          "port": "feature"
+        },
+        {
+          "from": "route",
+          "to": "to_discord",
+          "port": "default"
+        }
+      ]
+    }
+  },
+  {
+    "id": "C8_ngoai_pham_vi_lop1|tham_chieu_nut_phia_sau|B6_phan_loai_yeu_cau",
+    "intent": {
+      "name": "Định tuyến yêu cầu hỗ trợ",
+      "nodes": [
+        {
+          "id": "hook",
+          "type": "trigger.webhook",
+          "config": {}
+        },
+        {
+          "id": "route",
+          "type": "logic.switch",
+          "config": {
+            "value": "{{nodes.to_discord.output.text}}",
+            "cases": [
+              "bug",
+              "feature"
+            ]
+          }
+        },
+        {
+          "id": "to_slack",
+          "type": "slack.send_message",
+          "config": {
+            "text": "Lỗi mới: {{trigger.input.body.title}}"
+          }
+        },
+        {
+          "id": "to_teams",
+          "type": "teams.send_message",
+          "config": {
+            "text": "Đề xuất: {{trigger.input.body.title}}"
+          }
+        },
+        {
+          "id": "to_discord",
+          "type": "discord.send_message",
+          "config": {
+            "content": "Khác: {{trigger.input.body.title}}"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "hook",
+          "to": "route"
+        },
+        {
+          "from": "route",
+          "to": "to_slack",
+          "port": "bug"
+        },
+        {
+          "from": "route",
+          "to": "to_teams",
+          "port": "feature"
+        },
+        {
+          "from": "route",
+          "to": "to_discord",
+          "port": "default"
+        }
+      ]
+    }
+  }
+]

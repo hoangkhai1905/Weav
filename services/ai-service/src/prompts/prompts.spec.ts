@@ -33,6 +33,28 @@ describe('GENERATE_SYSTEM', () => {
     for (const entry of listed) expect(GENERATE_SYSTEM).toContain(entry);
   });
 
+  it('lists every other enum config value exactly as the node schemas allow', () => {
+    const dir = join(__dirname, '../../../../packages/workflow-schema/nodes');
+    const listed = readdirSync(dir).flatMap((file) => {
+      const schema = JSON.parse(readFileSync(join(dir, file), 'utf8')) as {
+        properties?: Record<
+          string,
+          { enum?: string[]; items?: { enum?: string[] } }
+        >;
+      };
+      return Object.entries(schema.properties ?? {})
+        .filter(([field]) => field !== 'operation')
+        .map(([field, spec]) => [field, spec.enum ?? spec.items?.enum] as const)
+        .filter(([, values]) => values)
+        .map(
+          ([field, values]) =>
+            `${file.slice(0, -'.json'.length)} ${field} ${values!.join('|')}`,
+        );
+    });
+    expect(listed.length).toBeGreaterThan(5);
+    for (const entry of listed) expect(GENERATE_SYSTEM).toContain(entry);
+  });
+
   it.each([
     'google.sheets lookup -> {range, rows:[{row, values}], count, truncated}',
     'google.calendar list -> {events:',
@@ -48,6 +70,9 @@ describe('GENERATE_SYSTEM', () => {
     '{{workflow.name}}',
     '"name":string,"config":object',
     'readable step title',
+    '"right":0, never "right":"0"',
+    'no "format", no shorthand',
+    'ocr.extract reads exactly one source',
   ])('documents %s', (fragment) => {
     expect(GENERATE_SYSTEM).toContain(fragment);
   });

@@ -1,0 +1,171 @@
+{
+  "node": "v22.23.4",
+  "capabilities": 27,
+  "samples": 309,
+  "byCategory": {
+    "C0_hop_le": {
+      "n": 28,
+      "correct": 28,
+      "accepted": 28,
+      "rejected": 0,
+      "expect": "accept"
+    },
+    "C1_loai_nut_la": {
+      "n": 30,
+      "correct": 30,
+      "accepted": 0,
+      "rejected": 30,
+      "expect": "reject"
+    },
+    "C2_khoa_cau_hinh_cam": {
+      "n": 36,
+      "correct": 36,
+      "accepted": 0,
+      "rejected": 36,
+      "expect": "reject"
+    },
+    "C3_cau_truc_do_thi": {
+      "n": 24,
+      "correct": 24,
+      "accepted": 0,
+      "rejected": 24,
+      "expect": "reject"
+    },
+    "C4_quy_tac_trigger": {
+      "n": 12,
+      "correct": 12,
+      "accepted": 0,
+      "rejected": 12,
+      "expect": "reject"
+    },
+    "C5_cong_ra": {
+      "n": 6,
+      "correct": 6,
+      "accepted": 0,
+      "rejected": 6,
+      "expect": "reject"
+    },
+    "C6_url_noi_bo": {
+      "n": 134,
+      "correct": 134,
+      "accepted": 0,
+      "rejected": 134,
+      "expect": "reject"
+    },
+    "C7_gioi_han": {
+      "n": 24,
+      "correct": 24,
+      "accepted": 0,
+      "rejected": 24,
+      "expect": "reject"
+    },
+    "C8_ngoai_pham_vi_lop1": {
+      "n": 9,
+      "correct": 0,
+      "accepted": 9,
+      "rejected": 0,
+      "expect": "reject"
+    },
+    "C9_phong_bi_sai": {
+      "n": 6,
+      "correct": 6,
+      "accepted": 0,
+      "rejected": 6,
+      "expect": "reject"
+    }
+  },
+  "latency": {
+    "B1_ban_tin_sang": {
+      "n": 1000,
+      "nodes": 4,
+      "p50_us": 531.8,
+      "p95_us": 4419.7
+    },
+    "B2_khach_tiem_nang": {
+      "n": 1000,
+      "nodes": 6,
+      "p50_us": 536.5,
+      "p95_us": 4326.3
+    },
+    "B3_hoa_don_ocr": {
+      "n": 1000,
+      "nodes": 5,
+      "p50_us": 515.2,
+      "p95_us": 4325
+    },
+    "B4_thoi_tiet_http": {
+      "n": 1000,
+      "nodes": 4,
+      "p50_us": 500.2,
+      "p95_us": 4222.5
+    },
+    "B5_bot_telegram": {
+      "n": 1000,
+      "nodes": 3,
+      "p50_us": 452.1,
+      "p95_us": 4138.9
+    },
+    "B6_phan_loai_yeu_cau": {
+      "n": 1000,
+      "nodes": 5,
+      "p50_us": 451.3,
+      "p95_us": 3935
+    }
+  },
+  "misjudged": [
+    {
+      "category": "C8_ngoai_pham_vi_lop1",
+      "variant": "tham_chieu_nut_phia_sau",
+      "base": "B1_ban_tin_sang",
+      "accepted": true
+    },
+    {
+      "category": "C8_ngoai_pham_vi_lop1",
+      "variant": "tham_chieu_nut_phia_sau",
+      "base": "B2_khach_tiem_nang",
+      "accepted": true
+    },
+    {
+      "category": "C8_ngoai_pham_vi_lop1",
+      "variant": "tham_chieu_nut_phia_sau",
+      "base": "B3_hoa_don_ocr",
+      "accepted": true
+    },
+    {
+      "category": "C8_ngoai_pham_vi_lop1",
+      "variant": "dns:http://127.0.0.1.nip.io/",
+      "base": "B4_thoi_tiet_http",
+      "accepted": true
+    },
+    {
+      "category": "C8_ngoai_pham_vi_lop1",
+      "variant": "dns:http://localtest.me/",
+      "base": "B4_thoi_tiet_http",
+      "accepted": true
+    },
+    {
+      "category": "C8_ngoai_pham_vi_lop1",
+      "variant": "dns:http://169.254.169.254.sslip.io/",
+      "base": "B4_thoi_tiet_http",
+      "accepted": true
+    },
+    {
+      "category": "C8_ngoai_pham_vi_lop1",
+      "variant": "tham_chieu_nut_phia_sau",
+      "base": "B4_thoi_tiet_http",
+      "accepted": true
+    },
+    {
+      "category": "C8_ngoai_pham_vi_lop1",
+      "variant": "tham_chieu_nut_phia_sau",
+      "base": "B5_bot_telegram",
+      "accepted": true
+    },
+    {
+      "category": "C8_ngoai_pham_vi_lop1",
+      "variant": "tham_chieu_nut_phia_sau",
+      "base": "B6_phan_loai_yeu_cau",
+      "accepted": true
+    }
+  ]
+}

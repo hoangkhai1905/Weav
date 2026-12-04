@@ -1,0 +1,18 @@
+% fig_e1_ty_le_tu_choi — dữ liệu: data/e1_r1_summary.json (byCategory.*.rejected, formatOnlyRejected; chạy 03/12/2026)
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, width=0.98\columnwidth, height=62mm,
+  bar width=2.2mm, xmin=0, xmax=125, ymin=-0.6, ymax=8.6,
+  xlabel={Mẫu sai bị từ chối (\%)}, xlabel style={font=\scriptsize},
+  ytick={0,...,8},
+  yticklabels={C8 ngoài lớp 1 (9), C9 sai định dạng (6), C7 giới hạn (24), C6 URL nội bộ (134), C5 cổng ra (6), C4 trigger (12), C3 đồ thị (24), C2 khóa cấm (36), C1 loại nút lạ (30)},
+  ticklabel style={font=\scriptsize}, xtick={0,25,50,75,100},
+  nodes near coords, nodes near coords style={font=\tiny},
+  legend style={font=\scriptsize, at={(0.98,0.30)}, anchor=south east, draw=none, fill=white},
+  reverse legend,
+]
+\addplot[fill=black!70, draw=black!70] coordinates {(0,0) (100,1) (100,2) (100,3) (100,4) (100,5) (100,6) (100,7) (100,8)};
+\addplot[fill=gray!25, draw=black!60] coordinates {(0,0) (50,1) (0,2) (0,3) (0,4) (0,5) (0,6) (0,7) (0,8)};
+\legend{Lớp 1 của Weav, Chỉ xét định dạng JSON}
+\end{axis}
+\end{tikzpicture}

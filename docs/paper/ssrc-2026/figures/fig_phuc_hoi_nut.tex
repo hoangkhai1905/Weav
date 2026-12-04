@@ -1,0 +1,24 @@
+% fig_phuc_hoi_nut_theo_tac_dung_phu — phục hồi nút sau mất lease theo (eq:recover); bản R1 thêm nhánh hết lượt thử
+\begin{tikzpicture}[
+  font=\scriptsize, x=1mm, y=1mm,
+  st/.style={draw, rounded corners=5pt, minimum height=6mm, minimum width=18mm, align=center, fill=white},
+  dec/.style={draw, diamond, aspect=2.4, inner sep=0.8pt, align=center, fill=gray!12},
+  arr/.style={-{Stealth[length=1.5mm]}, semithick},
+]
+  \node[st] (w) at (0,32) {\texttt{WAITING}};
+  \node[st] (r) at (34,32) {\texttt{RUNNING}};
+  \node[st] (s) at (68,32) {\texttt{SUCCESS}};
+  \node[dec] (crash) at (34,18) {worker sập\\hoặc mất lease};
+  \node[dec] (se) at (34,3) {\(S(n)\)?};
+  \node[st, fill=gray!20] (f) at (68,3) {\texttt{FAILED}\\{\tiny \texttt{OUTCOME\_UNKNOWN}}};
+  \node[dec] (an) at (0,3) {\(a_n<3\)?};
+  \node[st, fill=gray!20] (fi) at (0,-13) {\texttt{FAILED}\\{\tiny \texttt{WORKER\_INTERRUPTED}}};
+  \draw[arr] (w) -- node[above]{nhận lease} (r);
+  \draw[arr] (r) -- node[above]{commit có rào} (s);
+  \draw[arr] (r) -- (crash);
+  \draw[arr] (crash) -- node[right]{bộ quét phục hồi} (se);
+  \draw[arr] (se) -- node[above]{đúng} node[below, font=\tiny]{không chạy lại} (f);
+  \draw[arr] (se) -- node[above]{sai} (an);
+  \draw[arr] (an) -- node[left]{đúng} (w);
+  \draw[arr] (an) -- node[left]{sai} (fi);
+\end{tikzpicture}

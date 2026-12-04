@@ -12,6 +12,8 @@ import com.weav.workflow.domain.exception.AiTimeoutException;
 import com.weav.workflow.domain.exception.AiUnavailableException;
 import com.weav.workflow.domain.exception.GenerationRateLimitedException;
 import com.weav.workflow.domain.generation.IntentCompiler;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -20,6 +22,7 @@ import java.util.function.BooleanSupplier;
 
 @Service
 public class WorkflowGenerationService {
+    private static final Logger LOGGER = LoggerFactory.getLogger(WorkflowGenerationService.class);
     private static final Set<String> QUESTION_CODES = Set.of("URL", "SCHEDULE", "TIMEZONE", "VALUE");
     private static final String ANSWERS_HEADER = "\n\nAnswers the user already gave (reuse the node ids that appear in the answer keys):\n";
     private static final Set<String> REASON_CODES = Set.of("CAPABILITY_UNAVAILABLE", "OUT_OF_SCOPE", "AMBIGUOUS_REQUEST");
@@ -87,7 +90,12 @@ public class WorkflowGenerationService {
                         needs.nodeTypes().stream().map(type -> Map.of("code", "CONNECTION", "field", type)).toList());
                 case IntentCompiler.NeedsValues needs -> Map.of("status", "needs_input", "questions",
                         needs.missing().stream().map(m -> Map.of("code", "VALUE", "field", m.type() + "." + m.field())).toList());
-                case IntentCompiler.Invalid ignored -> invalidIntent();
+                case IntentCompiler.Invalid invalid -> {
+                    // The user only sees INVALID_INTENT; the rule that failed is logged so a rejection can be explained.
+                    LOGGER.info("Generated intent rejected: workspace={} reason={} detail={}",
+                            workspaceId, invalid.reason(), invalid.detail());
+                    yield invalidIntent();
+                }
             };
             case "needs_input" -> codes(result.get("questions"), QUESTION_CODES, true)
                     .<Map<String, Object>>map(q -> Map.of("status", "needs_input", "questions", q)).orElseGet(WorkflowGenerationService::invalidIntent);

@@ -1,0 +1,30 @@
+{
+  "plotting_plan": [
+    {"figure_id": "fig_kien_truc_tong_the", "title": "Kiến trúc và luồng giao tiếp của Weav", "plot_type": "diagram", "data_source": "idea.md", "objective": "Clients → Tunnel → Gateway → Identity/Workspace/Workflow/Notification; Workflow → AI → LLM; RabbitMQ; Neon per service.", "aspect_ratio": "4:3"},
+    {"figure_id": "fig_ranh_gioi_y_dinh_hai_lop", "title": "Sinh quy trình qua ranh giới ý định hai lớp", "plot_type": "diagram", "data_source": "idea.md", "objective": "Prompt → capabilities → LLM → layer 1 zod → layer 2 IntentCompiler/validatePublish → draft (allowBlanks) → builder red steps.", "aspect_ratio": "3:4"},
+    {"figure_id": "fig_phuc_hoi_nut_theo_tac_dung_phu", "title": "Quy tắc phục hồi nút sau mất lease", "plot_type": "diagram", "data_source": "idea.md", "objective": "RUNNING node after crash → S(n)? → WAITING re-run vs FAILED OUTCOME_UNKNOWN.", "aspect_ratio": "4:3"},
+    {"figure_id": "fig_e1_ket_qua_theo_nhom", "title": "Kết quả E1 theo nhóm mẫu", "plot_type": "plot", "data_source": "experimental_log.md", "objective": "Horizontal stacked bar chart accepted vs rejected per category C0–C9.", "aspect_ratio": "4:3"}
+  ],
+  "intro_related_work_plan": {
+    "introduction_strategy": {
+      "hook_hypothesis": "Low-code/no-code workflow automation (Zapier, n8n, RPA) is mainstream; LLMs now draft workflows from natural language.",
+      "problem_gap_hypothesis": "Prior LLM workflow work measures generation quality, not the platform boundary: what an LLM-drafted workflow is allowed to contain and what happens to side effects when execution fails. Scope limited to one student platform, synthetic adversarial intents and logged live runs.",
+      "search_directions": ["low-code platform definition", "robotic process automation themes and challenges", "workflow patterns foundational", "LLM hallucination survey"]
+    },
+    "related_work_strategy": {
+      "subsections": [
+        {"subsection_title": "Nền tảng tự động hóa và low-code", "methodology_cluster": "Zapier/n8n/RPA/low-code", "limitation_hypothesis": "Visual builders assume human authors; AI assistants added later.", "bridge_to_our_method": "Same validator for human and AI workflows."},
+        {"subsection_title": "LLM sinh quy trình", "methodology_cluster": "ProAgent, WorkflowLLM, AFlow, WorFBench, TaskBench", "limitation_hypothesis": "Evaluate correctness of generated code/graphs, not credential and network boundaries.", "bridge_to_our_method": "Intent + capability whitelist + deterministic compiler."},
+        {"subsection_title": "Đầu ra có cấu trúc và an toàn LLM", "methodology_cluster": "JSONSchemaBench, constrained decoding, prompt injection", "limitation_hypothesis": "Schema compliance ≠ semantic safety (SSRF, secrets).", "bridge_to_our_method": "Post-hoc validation with safety rules, no tools, no free text."},
+        {"subsection_title": "Thực thi tin cậy trong hệ phân tán", "methodology_cluster": "leases, idempotency, outbox", "limitation_hypothesis": "Exactly-once is impossible across external APIs.", "bridge_to_our_method": "Side-effect predicate decides re-run vs OUTCOME_UNKNOWN."}
+      ]
+    }
+  },
+  "section_plan": [
+    {"section_title": "Tóm tắt", "content_bullets": ["Problem", "two-layer boundary", "side-effect semantics", "E1 309 samples 272/272, 0/28", "R1–R16, live runs", "limits"]},
+    {"section_title": "III. Kiến trúc", "content_bullets": ["Table components", "data ownership", "node catalog table with side-effect class"]},
+    {"section_title": "IV. Phương pháp", "content_bullets": ["Intent formalism Eq. (1)-(2)", "layout Eq. (3)", "side-effect predicate Eq. (4)", "recovery rule Eq. (5)", "retry Eq. (6)", "admission idempotency"]},
+    {"section_title": "V. Thực nghiệm", "content_bullets": ["E1 design + Table + Fig", "E2 test suites table", "E3 R1–R16", "E4 live runs table", "E5 cache", "uncertainty discussion"]},
+    {"section_title": "VI. Hạn chế", "content_bullets": ["OCR gate", "INVALID_INTENT reason dropped", "per-replica limits", "no load test", "E1 synthetic"]}
+  ]
+}
