@@ -105,9 +105,9 @@ Lưu ý: `JAVA_HOME` mặc định đang trỏ JDK 21; workflow-service cần JD
 
 ## 6. Bàn giao / việc tiếp theo
 
-1. Biên dịch `main.tex` bằng XeLaTeX (Overleaf) và so với PDF đã nộp: số trang, vị trí bảng/hình, Hình 3 và 4.
+1. ~~Biên dịch trên Overleaf~~ đã xong ngày 04/12: 11 trang. Đã sửa sau khi xem PDF: rút gọn hai nhãn hàng Bảng VII (xuống dòng lẻ chữ), đưa chú thích Hình 4 lên trên khung (trước đó che thanh C5, C6), trỏ mục tham khảo [32] tới `tree/dev/docs/paper/ssrc-2026` (nhánh mặc định `main` chưa có thư mục này). Người dùng nộp bản `Weav__SSRC_R1.pdf` ngày 04/12.
 2. ~~Giai đoạn 3~~ đã xong ngày 04/12. Việc tiếp theo nếu còn thời gian:
    - sinh phần mô tả cấu hình trong prompt trực tiếp từ lược đồ nút (hiện vẫn viết tay; ba lỗi của lần 2 đã sửa ở lần 3);
    - chạy E6 lặp nhiều lần;
    - E7 trên container thật.
-3. Kiểm tra trước khi nộp: danh sách tác giả các mục "and others", số trang bài Sagas, trang tài liệu chính thức n8n "Retry On Fail".
+3. Còn mở: danh sách tác giả các mục "and others" (Syed, Beurer-Kellner, McDonnell); xem lại trang n8n `rate-limits` có nói về "Retry On Fail". Số trang bài Sagas đã có (249–259).
