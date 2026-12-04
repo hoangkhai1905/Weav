@@ -44,7 +44,7 @@
 | E1c, E6/E1b, E7 (04/12) | Xong | `data/e1c_results.json`, `e6_*`, `e6_r2_*`, `e6_r3_*`, `e7_results.json` |
 | AI service prompt test | PASS | jest `prompts.spec.ts` (thêm test enum); eslint sạch |
 | Biên dịch LaTeX | Chưa | Máy không có xelatex/bibtex; mới kiểm tra tĩnh (khóa trích dẫn, nhãn, ngoặc, môi trường) |
-| Commit | Đã tạo (04/12) | `ab75d098`, `20060c78`, `aa7e5c8d`, `fdf969f3` trên `feat/paper-revision-r1`; chưa push, chưa merge vào `dev` |
+| Commit | Đã tạo (04/12) | `ab75d098`, `20060c78`, `aa7e5c8d`, `fdf969f3`, `933d5d0f`, `9e84b54d` trên `feat/paper-revision-r1`; chưa push, chưa merge vào `dev` |
 
 ## 3. Quyết định
 
