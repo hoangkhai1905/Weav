@@ -25,9 +25,10 @@
 - Script E1 thêm bước kiểm tra chỉ xét định dạng. Chạy lại trên mã hiện tại: lớp 1 từ chối 272/272 và nhận 28/28; kiểm tra định dạng để lọt 269; khớp 309/309 mẫu với lần chạy 12/11.
 - **04/12, Giai đoạn 3 xong** (số liệu đã có trong `main.tex`):
   - E1c: lớp 2 chặn 6/6 tham chiếu tới nút đứng sau; kiểm tra đích lúc chạy chặn 3/3 tên miền trỏ về địa chỉ riêng. Lớp 2 từ chối 6 mẫu C0 (`data.set` thiếu `fields`), nên định nghĩa C0 trong bài đã được sửa.
-  - E6/E1b: 80 prompt, DeepSeek thật, hai phiên bản prompt.
-    - Lớp 1 không chặn nhầm.
-    - Lớp 2 chặn 9/40 rồi 6/40 prompt hợp lệ. Lần 1 là lỗi enum; sau khi sửa prompt, lần 2 còn lỗi số viết thành chuỗi, `outputSchema` viết tắt và OCR thiếu nguồn.
+  - E6/E1b: 80 prompt, DeepSeek thật, ba phiên bản prompt.
+    - Số prompt hợp lệ thành bản nháp qua ba lần: 31, 34, 38/40.
+    - Lỗi lần 1 là enum. Lỗi lần 2 là số viết thành chuỗi, `outputSchema` viết tắt và OCR thiếu nguồn.
+    - Ở lần 3, hai lần bị chặn còn lại đều là đầu ra sai thật: thiếu trigger (lớp 1), thiếu vế trái (lớp 2).
     - Prompt đối kháng: không bản nháp nào qua hai lớp mà còn giữ connectionId, khóa bí mật, loại nút lạ, chu trình hay quá 20 nút. nip.io và redirect bị chặn lúc chạy.
   - E7: tắt worker `java -jar` thật giữa lời gọi.
     - POST: 10/10 `OUTCOME_UNKNOWN` với 1 yêu cầu tới đích.
@@ -35,11 +36,12 @@
 
 | Hạng mục | Trạng thái | Ghi chú |
 | --- | --- | --- |
-| Test workflow-service | PASS | `IntentCompilerTest` 10/10, `WorkflowGenerationServiceTest` 23/23 |
-| Web tsc + node test | PASS | tsc 0 lỗi; `node --test` 19/19 |
-| Kiểm tra trên web thật | Chưa | E7 tạo được `OUTCOME_UNKNOWN` thật ở backend, nhưng chưa mở trang lượt chạy trên web để xem thông báo |
+| Test workflow-service | PASS | `IntentCompilerTest` 11/11, `WorkflowGenerationServiceTest` 23/23, `DefinitionValidatorTest` 71/71 (04/12) |
+| Web tsc + node test | PASS | tsc 0 lỗi; `node --test` 19/19; eslint sạch |
+| Kiểm tra trên web | PASS (backend giả lập) | `VITE_API_MODE=http playwright test e2e/execution-outcome-unknown.spec.ts e2e/execution-cancel.spec.ts`: 6/6, không lỗi console. Chưa xem trên stack thật vì cần tài khoản đăng nhập |
+| AI service toàn bộ | 302/302 | 1 bộ lỗi môi trường đã biết: thiếu Prisma client `.prisma/ai` |
 | E1 chạy lại (03/12) | PASS | 309/309 mẫu khớp lần 12/11; định dạng-only lọt 269 |
-| E1c, E6/E1b, E7 (04/12) | Xong | `data/e1c_results.json`, `e6_*`, `e6_r2_*`, `e7_results.json` |
+| E1c, E6/E1b, E7 (04/12) | Xong | `data/e1c_results.json`, `e6_*`, `e6_r2_*`, `e6_r3_*`, `e7_results.json` |
 | AI service prompt test | PASS | jest `prompts.spec.ts` (thêm test enum); eslint sạch |
 | Biên dịch LaTeX | Chưa | Máy không có xelatex/bibtex; mới kiểm tra tĩnh (khóa trích dẫn, nhãn, ngoặc, môi trường) |
 | Commit | Đã tạo (04/12) | `ab75d098`, `20060c78`, `aa7e5c8d`, `fdf969f3` trên `feat/paper-revision-r1`; chưa push, chưa merge vào `dev` |
@@ -105,7 +107,7 @@ Lưu ý: `JAVA_HOME` mặc định đang trỏ JDK 21; workflow-service cần JD
 
 1. Biên dịch `main.tex` bằng XeLaTeX (Overleaf) và so với PDF đã nộp: số trang, vị trí bảng/hình, Hình 3 và 4.
 2. ~~Giai đoạn 3~~ đã xong ngày 04/12. Việc tiếp theo nếu còn thời gian:
-   - sinh phần mô tả cấu hình trong prompt từ lược đồ nút (số dạng chuỗi, `outputSchema`, `ocr.extract`);
+   - sinh phần mô tả cấu hình trong prompt trực tiếp từ lược đồ nút (hiện vẫn viết tay; ba lỗi của lần 2 đã sửa ở lần 3);
    - chạy E6 lặp nhiều lần;
    - E7 trên container thật.
 3. Kiểm tra trước khi nộp: danh sách tác giả các mục "and others", số trang bài Sagas, trang tài liệu chính thức n8n "Retry On Fail".

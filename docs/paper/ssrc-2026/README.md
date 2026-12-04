@@ -10,7 +10,7 @@
 - `data/`: thử nghiệm bổ sung sau phản biện (03--04/12/2026):
   - E1c: `e1_r1_results_layer1_passed.json` (35 ý định lọt lớp 1) → `e1c_results.json` (lớp 2 và kiểm tra đích lúc chạy);
   - E6/E1b: `e6_prompts.json` (40 prompt trong phạm vi, 10 ngoài phạm vi, 30 đối kháng), `e6_generate_eval.mts` (gọi `generate()` thật với DeepSeek), `e6_analyze.mjs` (tổng hợp);
-    lần 1 (prompt cũ): `e6_results.json`, `e6_layer2_results.json`, `e6_summary.json`; lần 2 (prompt đã liệt kê giá trị enum): `e6_r2_*`;
+    lần 1 (prompt cũ): `e6_results.json`, `e6_layer2_results.json`, `e6_summary.json`; lần 2 (prompt đã liệt kê giá trị enum): `e6_r2_*`; lần 3 (thêm quy tắc số, `outputSchema`, nguồn OCR; bản nháp được để trống nguồn OCR): `e6_r3_*`;
   - E7: `e7_results.json` (tắt worker thật giữa lời gọi, xem `PaperFaultInjectionTest`).
   Kiểm tra lớp 2 dùng `services/workflow-service/src/test/java/.../generation/PaperIntentHarnessTest.java`, chỉ chạy khi có `-Dweav.paper.in`.
 
