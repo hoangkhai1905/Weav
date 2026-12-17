@@ -834,6 +834,9 @@ paths:
         "Authorization: Apikey <secret>"; the Gateway maps it to
         X-Webhook-Secret only when X-Webhook-Secret is absent or empty
         (X-Webhook-Secret wins), and never forwards the Authorization header.
+        When the secret came from "Authorization: Apikey", the Gateway answers an
+        accepted delivery with 200 and the 202 body plus "success": true, because
+        SePay logs any other reply as a failed delivery; errors pass through unchanged.
         An empty X-Webhook-Secret is treated as missing (same generic 404). The accepted JSON value becomes trigger.input.
         Unknown, missing, wrong, inactive, paused, or superseded registrations
         all return the same generic 404. The endpoint identifier and secret
@@ -878,6 +881,19 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/ExecutionAccepted' }
+        '200':
+          description: >-
+            Gateway only, for "Authorization: Apikey" deliveries (SePay): the same admission as 202,
+            acknowledged with "success": true.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/ExecutionAccepted' }
+                  - type: object
+                    required: [success]
+                    properties:
+                      success: { type: boolean, const: true }
         '400': { $ref: '#/components/responses/BadRequest' }
         '404': { $ref: '#/components/responses/WebhookNotFound' }
         '413': { $ref: '#/components/responses/RequestTooLarge' }
