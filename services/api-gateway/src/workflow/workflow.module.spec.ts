@@ -274,6 +274,55 @@ describe('workflow gateway routes', () => {
       }
     });
 
+    describe('SePay acknowledgement', () => {
+      const deliver = async (
+        headers: Record<string, string>,
+        upstream: { status: number; body: unknown },
+      ) => {
+        jest.spyOn(globalThis, 'fetch').mockResolvedValue(
+          new Response(JSON.stringify(upstream.body), {
+            status: upstream.status,
+            headers: { 'content-type': 'application/json' },
+          }),
+        );
+        return app.inject({
+          method: 'POST',
+          url: `/api/v1/webhooks/${key}`,
+          headers,
+          payload: { transferType: 'in' },
+        });
+      };
+      const accepted = { executionId: 'e-1', status: 'QUEUED' };
+
+      it('answers an accepted Apikey delivery with 200 and success: true', async () => {
+        const response = await deliver(
+          { authorization: 'Apikey s3cret' },
+          { status: 202, body: accepted },
+        );
+        expect(response.statusCode).toBe(200);
+        expect(response.json()).toEqual({ ...accepted, success: true });
+      });
+
+      it('keeps 202 unchanged for X-Webhook-Secret callers', async () => {
+        const response = await deliver(
+          { authorization: 'Apikey s3cret', 'x-webhook-secret': 'from-header' },
+          { status: 202, body: accepted },
+        );
+        expect(response.statusCode).toBe(202);
+        expect(response.json()).toEqual(accepted);
+      });
+
+      it('passes errors through without success', async () => {
+        const notFound = { error: { code: 'NOT_FOUND', message: 'Not found' } };
+        const response = await deliver(
+          { authorization: 'Apikey wrong' },
+          { status: 404, body: notFound },
+        );
+        expect(response.statusCode).toBe(404);
+        expect(response.json()).toEqual(notFound);
+      });
+    });
+
     it('treats an empty X-Webhook-Secret as missing', async () => {
       const mapped = await forwardedHeaders({
         authorization: 'Apikey from-authorization',

@@ -194,6 +194,11 @@ interface WorkflowForwardOptions {
   /** 'none' is only for the public webhook ingress; Authorization is then never forwarded. */
   auth?: 'required' | 'none';
   extraHeaders?: Record<string, string>;
+  /**
+   * SePay-style acknowledgement: a 2xx JSON object from Workflow is answered with 200 and
+   * `success: true` added, because SePay logs any other reply as a failed delivery. Errors pass through.
+   */
+  successAck?: boolean;
 }
 
 // Workflow spec: generate accepts at most 32 KiB and may take ~65 s of AI time
@@ -347,6 +352,15 @@ export class WorkflowProxyService {
       }
       setResponseRequestId(reply, requestId);
       reply.header('Cache-Control', 'no-store');
+      if (
+        options.successAck &&
+        response.ok &&
+        typeof responseBody === 'object' &&
+        responseBody !== null &&
+        !Array.isArray(responseBody)
+      ) {
+        return reply.code(200).send({ ...responseBody, success: true });
+      }
       return reply.code(response.status).send(responseBody);
     } catch {
       if (isWriteTimeout(abortHandle, method)) {
@@ -964,6 +978,7 @@ export class WebhookProxyController {
       throw new UnsupportedMediaTypeException('application/json required');
     }
     const extraHeaders: Record<string, string> = {};
+    let successAck = false;
     const secret = getRequestHeader(request.headers, 'x-webhook-secret');
     if (secret) {
       if (!WEBHOOK_SECRET_PATTERN.test(secret)) {
@@ -977,6 +992,8 @@ export class WebhookProxyController {
       )?.[1];
       if (apiKey && WEBHOOK_SECRET_PATTERN.test(apiKey)) {
         extraHeaders['x-webhook-secret'] = apiKey;
+        // SePay counts a delivery as done only on 200/201 with {"success": true}.
+        successAck = true;
       }
     }
     return this.proxy.forward(
@@ -984,7 +1001,7 @@ export class WebhookProxyController {
       request,
       reply,
       `/webhooks/${endpointKey}`,
-      { body, auth: 'none', extraHeaders },
+      { body, auth: 'none', extraHeaders, successAck },
     );
   }
 }

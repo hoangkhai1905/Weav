@@ -29,6 +29,7 @@ One log per feature, written by K or T (see `log_template.md`). Each member has 
 
 ### K/gateway
 
+- active: [sepay-webhook-ack.md](K/gateway/sepay-webhook-ack.md): Nhật ký: Gateway - xác nhận webhook SePay bằng `{"success": true}`
 - 2026-W40: [gateway-route-coverage.md](K/gateway/2026-W40/gateway-route-coverage.md): Nhật ký: API Gateway - phủ route còn thiếu và sửa lỗi liên quan
 - 2026-W40: [review-medium-fixes.md](K/gateway/2026-W40/review-medium-fixes.md): Nhật ký: Gateway - sửa các phát hiện mức Thấp (Step 3)
 - 2026-W41: [public-auth-bearer.md](K/gateway/2026-W41/public-auth-bearer.md): Nhật ký: Gateway - không chuyển Bearer cũ lên Identity ở route auth công khai
